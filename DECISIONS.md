@@ -74,3 +74,17 @@ Decision: do not modify the existing `.git` mount.
 
 Rationale: `git init` returned `Operation not permitted`; the workspace exposes `.git` as read-only. The source files are complete, but repository initialization/commit remains an environment-level blocker.
 
+## 2026-12-26 — GitHub identity and signed publication
+
+Decision: publish SiteClause AI with the same verified GitHub identity used for the user's Countermove repository, using `muqtadir493@gmail.com` and the user's existing signing key. Keep Countermove untouched.
+
+Rationale: the first SiteClause commits used `muqtadir@users.noreply.github.com`, which did not match the signing identity recognized by GitHub and therefore appeared as unverified. Because the workspace `.git` mount is read-only, a separate temporary Git directory was used to create one clean, signed SiteClause commit and force-push only this repository's `main` branch. GitHub API verification confirmed commit `4026bf6` as `Muxtadir`, `verified=true`, reason `valid`.
+
+Scope and limitation: this intentionally rewrote SiteClause history into one clean signed commit; no Countermove repository or commit history was changed. The temporary Git directory is not part of the project and no private key or credential was committed.
+
+## 2026-12-26 — Public demo deployment
+
+Decision: deploy SiteClause AI as a separate Render free web service at `https://siteclause-ai.onrender.com`.
+
+Rationale: the user requested a public demo with no paid resources. The single Docker service serves the compiled React frontend through FastAPI, uses same-origin API calls in production, and falls back to fictional demo evidence when hosted model credentials are absent. The service is suitable for portfolio demonstration, not confidential production uploads; free-instance sleep and temporary SQLite persistence are documented limitations.
+

@@ -4,6 +4,8 @@ Construction contract intelligence for evidence-backed document review, conflict
 
 This is an original, local-first portfolio application using fictional project data. It is not affiliated with or branded as Procore. The core demo is intentionally deterministic so every conclusion is inspectable and reproducible; live LLM inference and Procore access are explicit extension points, not fabricated capabilities.
 
+Live demo: https://siteclause-ai.onrender.com
+
 ## Run locally
 
 ```bash
