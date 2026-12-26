@@ -12,6 +12,6 @@ RUN pip install --no-cache-dir -r backend/requirements.txt
 COPY backend ./backend
 COPY --from=frontend-build /web/dist ./frontend/dist
 ENV PYTHONPATH=/app/backend
-ENV SITECLAUSE_DEMO_MODE=true
+ENV SITECLAUSE_DEMO_MODE=true SITECLAUSE_HOSTED=1
 EXPOSE 10000
 CMD ["sh","-c","uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-10000}"]

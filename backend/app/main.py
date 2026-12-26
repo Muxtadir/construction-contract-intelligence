@@ -1,152 +1,582 @@
-from uuid import uuid4
-from fastapi import FastAPI, HTTPException, UploadFile, File, Header
-from fastapi.middleware.cors import CORSMiddleware
-from .data import PROJECT, DOCUMENTS, CONFLICTS, RFIS, TRACES
-from .models import RFIUpdate
-from .db import connect, init_db, now, password_hash, verify_password
-from .ingest import ingest_file
-from .retrieval import search
-from .workflow import answer, draft_rfi
-from .config import LLM_MODEL, EMBED_MODEL, GROQ_API_KEY, GROQ_MODEL, INFERENCE_PROVIDER, DEMO_MODE, MAX_QUERY_CHARS, MAX_UPLOAD_BYTES, PUBLIC_ORIGIN
-import secrets, uuid
-import json
+import json, secrets, time, sqlite3, os
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from uuid import uuid4
+from collections import defaultdict, deque
+from threading import Lock
+from itertools import combinations
+from fastapi import (
+    FastAPI,
+    HTTPException,
+    Header,
+    UploadFile,
+    Depends,
+    Request,
+    Response,
+)
+from fastapi.responses import JSONResponse
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
-from fastapi.responses import FileResponse, StreamingResponse
-import io
+from pydantic import BaseModel, Field
+from .config import ROOT, MAX_UPLOAD_BYTES, UPLOAD_DIR, PUBLIC_ORIGIN
+from .db import connect, now, password_hash, verify_password
+from .ingest import ingest_file, ALLOWED
+from .comparison import compare_requirements
+from .workflow import answer, draft_rfi
+from .data import PROJECT, EVIDENCE
 import fitz
 
-app = FastAPI(title="SiteClause AI API", version="0.1.0")
-origins=["http://localhost:5173","http://localhost:5174","https://siteclause-ai.onrender.com"] + ([PUBLIC_ORIGIN] if PUBLIC_ORIGIN else [])
-app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["*"], allow_headers=["*"])
+app = FastAPI(title="SiteClause AI", version="2.0")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5174",
+        "http://localhost:5173",
+        PUBLIC_ORIGIN or "http://localhost:8001",
+    ],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+cloud = bool(os.getenv("RENDER") or PUBLIC_ORIGIN or os.getenv("SITECLAUSE_HOSTED"))
+requests = defaultdict(deque)
+mutex = Lock()
 
-@app.on_event("startup")
-def startup():
-    init_db(); c=connect()
-    c.execute("INSERT OR IGNORE INTO projects VALUES(?,?,?,?)",("bayview","Bayview Medical Center Expansion",None,now()))
-    c.commit(); c.close()
 
-@app.get("/health")
-def health(): return {"status": "ok", "service": "siteclause-api", "mode": "local-demo"}
+@app.middleware("http")
+async def limits(request: Request, call_next):
+    if request.method not in ["GET", "HEAD"]:
+        if int(request.headers.get("content-length") or 0) > MAX_UPLOAD_BYTES + 65536:
+            return JSONResponse({"detail": "File too large"}, 413)
+        key = (request.client.host, request.url.path.split("/")[-1])
+        q = requests[key]
+        t = time.monotonic()
+        while q and q[0] < t - 60:
+            q.popleft()
+        if len(q) >= (
+            10 if key[1] in ("login", "register", "upload", "ask", "demo") else 90
+        ):
+            return JSONResponse({"detail": "Try again in a minute"}, 429)
+        q.append(t)
+    request.state.start = time.monotonic()
+    return await call_next(request)
 
-@app.get("/api/system/provider")
-def provider_status():
-    live=bool(GROQ_API_KEY) or INFERENCE_PROVIDER in ('ollama','auto')
-    return {"llm_provider":"groq" if GROQ_API_KEY else "ollama","llm_model":GROQ_MODEL if GROQ_API_KEY else LLM_MODEL,"embedding_provider":"configured-openai-compatible-or-ollama","embedding_model":EMBED_MODEL,"mode":"cloud" if GROQ_API_KEY else "local","live_inference":live,"demo_mode":DEMO_MODE}
+
+def uid():
+    return uuid4().hex
+
+
+def db():
+    c = connect()
+    try:
+        with c:
+            yield c
+    finally:
+        c.close()
+
+
+def one(c, sql, *args):
+    r = c.execute(sql, args).fetchone()
+    if not r:
+        raise HTTPException(404, "Record unavailable")
+    return dict(r)
+
+
+def session(c, user):
+    token = secrets.token_urlsafe(32)
+    c.execute("INSERT INTO sessions VALUES(?,?,?)", (token, user, now()))
+    return {"token": token}
+
+
+def member(authorization: str = Header(""), c=Depends(db)):
+    cutoff = (datetime.now(timezone.utc) - timedelta(hours=12)).isoformat()
+    row = c.execute(
+        "SELECT u.id,u.role FROM users u JOIN sessions s ON u.id=s.user_id WHERE s.token=? AND s.created_at>?",
+        (authorization.removeprefix("Bearer "), cutoff),
+    ).fetchone()
+    if not row:
+        raise HTTPException(401, "Session expired. Please sign in.")
+    return row
+
+
+def access(project_id: str, request: Request, c=Depends(db), user=Depends(member)):
+    p = one(
+        c,
+        "SELECT p.*,m.role FROM projects p JOIN project_members m ON p.id=m.project_id WHERE p.id=? AND m.user_id=?",
+        project_id,
+        user["id"],
+    )
+    if (
+        p["role"] == "Demo Viewer"
+        and request.method != "GET"
+        and not request.url.path.endswith("/ask")
+    ):
+        raise HTTPException(403, "View only")
+    return p
+
+
+class Credentials(BaseModel):
+    email: str = Field(pattern=r"^\S+@\S+\.\S+$", max_length=200)
+    password: str = Field(min_length=10, max_length=200)
+
 
 @app.post("/api/auth/register")
-def register(payload: dict):
-    email=str(payload.get('email','')).lower().strip(); password=str(payload.get('password',''))
-    if not email or len(password)<8: raise HTTPException(400,"Valid email and password of at least 8 characters required")
-    c=connect(); user_id=uuid.uuid4().hex
-    try: c.execute("INSERT INTO users VALUES(?,?,?,?,?)",(user_id,email,password_hash(password),payload.get('role','Project Engineer'),now())); c.commit()
-    except Exception: c.close(); raise HTTPException(409,"Account already exists")
-    token=secrets.token_urlsafe(32); c.execute("INSERT INTO sessions VALUES(?,?,?)",(token,user_id,now())); c.commit(); c.close(); return {"token":token,"user_id":user_id,"role":payload.get('role','Project Engineer')}
+def register(body: Credentials, c=Depends(db)):
+    u = uid()
+    try:
+        c.execute(
+            "INSERT INTO users VALUES(?,?,?,?,?)",
+            (
+                u,
+                body.email.lower(),
+                password_hash(body.password),
+                "Project Engineer",
+                now(),
+            ),
+        )
+    except sqlite3.IntegrityError:
+        raise HTTPException(409, "Account unavailable")
+    return session(c, u)
+
 
 @app.post("/api/auth/login")
-def login(payload: dict):
-    c=connect(); user=c.execute("SELECT * FROM users WHERE email=?",(str(payload.get('email','')).lower().strip(),)).fetchone(); c.close()
-    if not user or not verify_password(str(payload.get('password','')),user['password_hash']): raise HTTPException(401,"Invalid credentials")
-    token=secrets.token_urlsafe(32); c=connect(); c.execute("INSERT INTO sessions VALUES(?,?,?)",(token,user['id'],now())); c.commit(); c.close(); return {"token":token,"user_id":user['id'],"role":user['role']}
+def login(body: Credentials, c=Depends(db)):
+    row = c.execute(
+        "SELECT * FROM users WHERE email=?", (body.email.lower(),)
+    ).fetchone()
+    if (
+        not row
+        or row["role"] == "Guest"
+        or not verify_password(body.password, row["password_hash"])
+    ):
+        raise HTTPException(401, "Invalid login")
+    return session(c, row["id"])
 
-def current_user(authorization: str|None):
-    if not authorization or not authorization.startswith('Bearer '): return None
-    c=connect(); row=c.execute("SELECT u.* FROM users u JOIN sessions s ON s.user_id=u.id WHERE s.token=?",(authorization[7:],)).fetchone(); c.close(); return row
 
-@app.get("/api/projects")
-def projects(): return {"items": [PROJECT]}
+@app.post("/api/auth/logout")
+def logout(authorization: str = Header(), c=Depends(db)):
+    c.execute(
+        "DELETE FROM sessions WHERE token=?", (authorization.removeprefix("Bearer "),)
+    )
 
-@app.get("/api/projects/{project_id}/summary")
-def summary(project_id: str):
-    if project_id != PROJECT["id"]: raise HTTPException(404, "Project not found")
-    return {"project": PROJECT, "documents": len(DOCUMENTS), "open_conflicts": sum(c.status == "open" for c in CONFLICTS), "draft_rfis": sum(r.status == "draft" for r in RFIS), "indexed_passages": 3}
 
-@app.get("/api/projects/{project_id}/documents")
-def documents(project_id: str):
-    if project_id != PROJECT["id"]: raise HTTPException(404, "Project not found")
-    return {"items": DOCUMENTS}
+def project(c, user, name):
+    p = uid()
+    c.execute("INSERT INTO projects VALUES(?,?,?,?)", (p, name, user, now()))
+    c.execute("INSERT INTO project_members VALUES(?,?,?)", (p, user, "Project Manager"))
+    return p
 
-@app.post("/api/projects/{project_id}/documents/upload")
-async def upload_document(project_id: str, file: UploadFile=File(...)):
-    if project_id != PROJECT["id"]: raise HTTPException(404,"Project not found")
-    content=await file.read()
-    if len(content)>MAX_UPLOAD_BYTES: raise HTTPException(413,"File exceeds configured file limit")
-    return ingest_file(project_id,file.filename or 'upload.txt',content)
 
-@app.get("/api/projects/{project_id}/indexed-documents")
-def indexed_documents(project_id: str):
-    c=connect(); rows=c.execute("SELECT id,file_name,doc_type,revision,status,error,created_at FROM documents WHERE project_id=? ORDER BY created_at DESC",(project_id,)).fetchall(); c.close(); return {"items":[dict(r) for r in rows]}
+@app.post("/api/demo")
+def demo(c=Depends(db)):
+    u = uid()
+    c.execute("INSERT INTO users VALUES(?,?,?,?,?)", (u, u, "disabled", "Guest", now()))
+    p = project(c, u, PROJECT["name"])
+    for e in EVIDENCE:
+        d = uid()
+        c.execute(
+            "INSERT INTO documents VALUES(?,?,?,?,?,?,?,?,?,?)",
+            (
+                d,
+                p,
+                e.file_name,
+                "",
+                "Fictional excerpt",
+                e.revision,
+                d,
+                "indexed",
+                None,
+                now(),
+            ),
+        )
+        c.execute(
+            "INSERT INTO chunks VALUES(?,?,?,?,?,?,?,?,?)",
+            (uid(), d, p, 0, e.page_or_section, e.section, e.excerpt, None, now()),
+        )
+    return {**session(c, u), "project": p}
 
-@app.post("/api/projects/{project_id}/search")
-def search_documents(project_id: str, payload: dict):
-    query=str(payload.get('query',''))[:MAX_QUERY_CHARS]
-    results,trace=search(project_id,query,int(payload.get('limit',5)),str(payload.get('mode','hybrid'))); return {"items":results,"trace":trace}
 
-@app.post("/api/projects/{project_id}/ask")
-def ask_documents(project_id: str, payload: dict):
-    return answer(project_id,str(payload.get('question',''))[:MAX_QUERY_CHARS],str(payload.get('mode','hybrid')))
+@app.get("/health")
+def health(c=Depends(db)):
+    c.execute("SELECT count(*) FROM projects")
+    return {
+        "status": "ok",
+        "commit": os.getenv("RENDER_GIT_COMMIT", "local"),
+        "temporary": cloud,
+    }
 
-@app.post("/api/projects/{project_id}/draft-rfi")
-def generate_rfi(project_id: str, payload: dict):
-    try: return draft_rfi(project_id,str(payload.get('conflict','')))
-    except Exception as exc: raise HTTPException(503,str(exc))
 
-@app.get("/api/projects/{project_id}/conflicts")
-def conflicts(project_id: str):
-    if project_id != PROJECT["id"]: raise HTTPException(404, "Project not found")
-    return {"items": CONFLICTS}
+@app.get("/api/catalog")
+def catalog():
+    return json.loads(Path(__file__).with_name("catalog.json").read_text())
 
-@app.post("/api/projects/{project_id}/conflicts/{conflict_id}/detect")
-def detect(project_id: str, conflict_id: str):
-    if project_id != PROJECT["id"] or not any(c.id == conflict_id for c in CONFLICTS): raise HTTPException(404, "Conflict not found")
-    return {"workflow_id": f"wf-{uuid4().hex[:8]}", "status": "completed", "conflict": next(c for c in CONFLICTS if c.id == conflict_id), "trace": TRACES[0]}
-
-@app.get("/api/projects/{project_id}/rfis")
-def rfis(project_id: str):
-    if project_id != PROJECT["id"]: raise HTTPException(404, "Project not found")
-    return {"items": RFIS}
-
-@app.post("/api/projects/{project_id}/conflicts/{conflict_id}/draft-rfi")
-def draft_rfi(project_id: str, conflict_id: str):
-    if project_id != PROJECT["id"]: raise HTTPException(404, "Project not found")
-    conflict = next((c for c in CONFLICTS if c.id == conflict_id), None)
-    if not conflict: raise HTTPException(404, "Conflict not found")
-    rfi = RFIS[0]
-    conflict.linked_rfi = rfi.id
-    return {"rfi": rfi, "trace": TRACES[1]}
-
-@app.patch("/api/projects/{project_id}/rfis/{rfi_id}")
-def update_rfi(project_id: str, rfi_id: str, update: RFIUpdate):
-    if project_id != PROJECT["id"]: raise HTTPException(404, "Project not found")
-    rfi = next((r for r in RFIS if r.id == rfi_id), None)
-    if not rfi: raise HTTPException(404, "RFI not found")
-    rfi.status = update.status
-    return {"rfi": rfi, "audit": {"action": update.status, "actor": "Demo Project Manager", "recorded": True}}
-
-@app.get("/api/projects/{project_id}/rfis/{rfi_id}/export.pdf")
-def export_rfi(project_id: str, rfi_id: str):
-    rfi=next((r for r in RFIS if r.id==rfi_id),None)
-    if project_id != PROJECT['id'] or not rfi: raise HTTPException(404,'RFI not found')
-    pdf=fitz.open(); page=pdf.new_page(); text=f"{rfi.number} — {rfi.subject}\n\nStatus: {rfi.status}\nSpecification section: {rfi.specification_section}\n\nDescription\n{rfi.description}\n\nClarification requested\n{rfi.clarification_requested}\n\nSource evidence\n"+"\n".join(f"{e.file_name} | {e.page_or_section} | {e.excerpt}" for e in rfi.evidence)
-    page.insert_textbox((48,48,548,760),text,fontsize=10); data=pdf.tobytes(); pdf.close()
-    return StreamingResponse(io.BytesIO(data),media_type='application/pdf',headers={'Content-Disposition':f'attachment; filename={rfi.number}.pdf'})
-
-@app.get("/api/projects/{project_id}/activity")
-def activity(project_id: str):
-    if project_id != PROJECT["id"]: raise HTTPException(404, "Project not found")
-    return {"items": [{"time": "2026-12-25 10:42", "actor": "Demo Project Engineer", "action": "Generated RFI draft", "target": "RFI-001"}, {"time": "2026-12-25 10:41", "actor": "System", "action": "Detected unresolved conflict", "target": "C-001"}]}
 
 @app.get("/api/evaluation")
 def evaluation():
-    root=Path(__file__).resolve().parents[2]; path=root/'evaluation/results/retrieval_benchmark.json'; conflict=root/'evaluation/results/conflict_benchmark.json'
-    retrieval=json.loads(path.read_text()) if path.exists() else {}; comparison=json.loads(conflict.read_text()) if conflict.exists() else {}
-    hybrid=retrieval.get('results',{}).get('hybrid_rerank',{})
-    return {"status":"measured-local-synthetic","disclaimer":"Real local Ollama embeddings over original synthetic documents; no human validation and not production-scale.","sample_size":{"documents":30,"questions":100,"held_out_questions":hybrid.get('sample_size',0),"comparison_cases":comparison.get('sample_size',100)},"metrics":[{"name":"Recall@5","baseline":retrieval.get('results',{}).get('keyword',{}).get('recall_at_5'),"final":hybrid.get('recall_at_5'),"method":"BM25-like keyword vs hybrid rerank","evidence":"evaluation/results/retrieval_benchmark.json"},{"name":"MRR","baseline":retrieval.get('results',{}).get('keyword',{}).get('mrr'),"final":hybrid.get('mrr'),"method":"Held-out retrieval ranking","evidence":"evaluation/results/retrieval_benchmark.json"},{"name":"Conflict F1","baseline":None,"final":comparison.get('f1'),"method":"Deterministic requirement comparator","evidence":"evaluation/results/conflict_benchmark.json"},{"name":"Retrieval P95 latency (ms)","baseline":retrieval.get('results',{}).get('keyword',{}).get('latency_p95_ms'),"final":hybrid.get('latency_p95_ms'),"method":"Local measured wall-clock","evidence":"evaluation/results/retrieval_benchmark.json"}]}
+    path = Path(__file__).with_name("metrics.json")
+    return json.loads(path.read_text()) if path.exists() else {}
+
 
 @app.get("/api/integrations/procore")
-def integration(): return {"provider": "Procore", "mode": "MOCK INTEGRATION", "connected": False, "reason": "No authorized credentials configured", "supported_contracts": ["projects", "documents", "RFIs", "change orders", "submittals"]}
+def integration():
+    return dict(
+        connected=False,
+        mode="Mock only",
+        entities=["projects", "documents", "rfis", "change orders", "submittals"],
+    )
 
-FRONTEND_DIST=Path(__file__).resolve().parents[2]/'frontend'/'dist'
-if FRONTEND_DIST.exists():
-    app.mount('/', StaticFiles(directory=FRONTEND_DIST, html=True), name='frontend')
 
+@app.get("/api/projects")
+def projects(c=Depends(db), user=Depends(member)):
+    return [
+        dict(r)
+        for r in c.execute(
+            "SELECT p.id,p.name,m.role FROM projects p JOIN project_members m ON p.id=m.project_id WHERE m.user_id=? ORDER BY p.created_at DESC",
+            (user["id"],),
+        )
+    ]
+
+
+class Name(BaseModel):
+    name: str = Field(min_length=1, max_length=120)
+
+
+@app.post("/api/projects")
+def create(body: Name, c=Depends(db), user=Depends(member)):
+    return {"id": project(c, user["id"], body.name)}
+
+
+base = "/api/projects/{project_id}"
+
+
+def log(c, req, p, user, action, target):
+    item = dict(
+        workflow=uid(),
+        role=p["role"],
+        duration_ms=round((time.monotonic() - req.state.start) * 1000, 2),
+    )
+    c.execute(
+        "INSERT INTO audit(project_id,actor,action,target,payload,created_at) VALUES(?,?,?,?,?,?)",
+        (p["id"], user["id"], action, target, json.dumps(item), now()),
+    )
+
+
+def require_editor(p):
+    if p["role"] not in ("Project Engineer", "Project Manager", "Administrator"):
+        raise HTTPException(403, "Editor permission required")
+
+
+@app.post(base + "/upload")
+def upload(
+    request: Request,
+    file: UploadFile,
+    revision: str = "Unspecified",
+    c=Depends(db),
+    p=Depends(access),
+    user=Depends(member),
+):
+    require_editor(p)
+    if cloud:
+        raise HTTPException(403, "Uploads disabled on public preview")
+    name = Path(file.filename or "").name
+    if (
+        Path(name).suffix.lower() not in ALLOWED
+        or len(name) > 180
+        or len(revision) > 60
+    ):
+        raise HTTPException(415, "Check format or revision")
+    content = file.file.read(MAX_UPLOAD_BYTES + 1)
+    if not content or len(content) > MAX_UPLOAD_BYTES:
+        raise HTTPException(413, "Empty or oversized file")
+    with mutex:
+        result = ingest_file(
+            p["id"],
+            name,
+            content,
+            revision,
+            os.getenv("SITECLAUSE_VECTORS", "1") == "1",
+        )
+    log(c, request, p, user, result["status"], result["id"])
+    return result
+
+
+@app.delete(base + "/documents/{doc}")
+def remove(
+    doc: str, request: Request, c=Depends(db), p=Depends(access), user=Depends(member)
+):
+    require_editor(p)
+    d = one(c, "SELECT * FROM documents WHERE project_id=? AND id=?", p["id"], doc)
+    c.execute("DELETE FROM chunks WHERE document_id=?", (doc,))
+    c.execute("DELETE FROM documents WHERE id=?", (doc,))
+    log(c, request, p, user, "Removed index", doc)
+    if d["file_path"] and Path(d["file_path"]).resolve().parent == UPLOAD_DIR.resolve():
+        Path(d["file_path"]).unlink(missing_ok=True)
+
+
+sql = """SELECT c.id AS chunk_id,c.document_id,c.text AS excerpt,c.page_or_section,c.section,d.revision,d.file_name FROM chunks c JOIN documents d ON c.document_id=d.id AND c.project_id=d.project_id WHERE c.project_id=? AND d.status='indexed' """
+
+
+@app.get(base + "/documents/{doc}")
+def source(doc: str, c=Depends(db), p=Depends(access)):
+    return [
+        dict(r)
+        for r in c.execute(sql + "AND d.id=? ORDER BY c.ordinal", (p["id"], doc))
+    ]
+
+
+def pair(c, p, ids):
+    if len(ids) != 2 or ids[0] == ids[1]:
+        raise HTTPException(422, "Select two sources")
+    a, b = [one(c, sql + "AND c.id=?", p["id"], i) for i in ids]
+    return dict(
+        evidence=[a, b],
+        **compare_requirements(
+            a["excerpt"],
+            b["excerpt"],
+            *[
+                dict(
+                    project=p["id"],
+                    revision=x["revision"],
+                    locator=x["page_or_section"],
+                )
+                for x in (a, b)
+            ],
+        ),
+    )
+
+
+@app.get(base + "/compare")
+def compare(left: str, right: str, c=Depends(db), p=Depends(access)):
+    return pair(c, p, [left, right])
+
+
+@app.get(base + "/summary")
+def summary(c=Depends(db), p=Depends(access)):
+    docs = [
+        dict(r)
+        for r in c.execute(
+            "SELECT id,file_name,revision,status,doc_type,error FROM documents WHERE project_id=?",
+            (p["id"],),
+        )
+    ]
+    rows = [dict(r) for r in c.execute(sql + "ORDER BY c.ordinal LIMIT 40", (p["id"],))]
+    findings = []
+    for a, b in combinations(rows, 2):
+        if a["document_id"] == b["document_id"]:
+            continue
+        result = compare_requirements(a["excerpt"], b["excerpt"])
+        if result["classification"] in (
+            "Potential discrepancy",
+            "Human review required",
+            "Compatible requirements",
+        ) and all(x["unit"] for x in result["requirements"]):
+            findings.append(dict(evidence=[a, b], **result))
+        if len(findings) >= 20:
+            break
+    rfis = [
+        dict(json.loads(r["payload"]), id=r["id"], status=r["status"])
+        for r in c.execute(
+            "SELECT * FROM rfis WHERE project_id=? ORDER BY updated_at DESC", (p["id"],)
+        )
+    ]
+    events = [
+        dict(r)
+        for r in c.execute(
+            "SELECT * FROM audit WHERE project_id=? ORDER BY id DESC LIMIT 100",
+            (p["id"],),
+        )
+    ]
+    return dict(
+        project=p,
+        documents=docs,
+        findings=findings,
+        rfis=rfis,
+        events=events,
+        passages=c.execute(
+            "SELECT count(*) FROM chunks WHERE project_id=?", (p["id"],)
+        ).fetchone()[0],
+        temporary=cloud,
+    )
+
+
+class Query(BaseModel):
+    question: str = Field(min_length=1, max_length=1200)
+    mode: str = "hybrid_rerank"
+    revision: str = ""
+    document: str = ""
+    live: bool = False
+
+
+@app.post(base + "/ask")
+def ask(
+    body: Query,
+    request: Request,
+    c=Depends(db),
+    p=Depends(access),
+    user=Depends(member),
+):
+    result = answer(
+        p["id"],
+        body.question,
+        "keyword" if cloud else body.mode,
+        body.revision,
+        body.document,
+        body.live and not cloud,
+    )
+    log(c, request, p, user, result["provider"], result["workflow_id"])
+    return result
+
+
+class Draft(BaseModel):
+    sources: list[str] = Field(default_factory=list, max_length=2)
+    subject: str = Field(default="", max_length=200)
+    description: str = Field(default="", max_length=3000)
+    question: str = Field(default="", max_length=1500)
+    reviewer: str = Field(default="Project Manager", max_length=120)
+    cost: str = Field(default="Requires assessment", max_length=300)
+    schedule: str = Field(default="Requires assessment", max_length=300)
+
+
+class Change(Draft):
+    status: str
+    version: int
+
+
+def save(c, request, p, user, r, status, number):
+    t = now()
+    r["history"].append(
+        dict(
+            time=t,
+            status=status,
+            actor=user["id"],
+            snapshot={k: v for k, v in r.items() if k not in ("history", "evidence")},
+        )
+    )
+    r["version"] = len(r["history"])
+    c.execute(
+        "INSERT INTO rfis VALUES(?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET payload=excluded.payload,status=excluded.status,subject=excluded.subject,updated_at=excluded.updated_at",
+        (number, p["id"], r["subject"], status, json.dumps(r), r["date"], t),
+    )
+    log(c, request, p, user, status, number)
+    return dict(r, id=number, status=status)
+
+
+@app.post(base + "/rfis")
+def create_rfi(
+    body: Draft,
+    request: Request,
+    c=Depends(db),
+    p=Depends(access),
+    user=Depends(member),
+):
+    require_editor(p)
+    r = dict(body.model_dump(), date=now(), history=[], evidence=[])
+    if body.sources:
+        result = pair(c, p, body.sources)
+        r.update(draft_rfi(result["evidence"]))
+        r["description"] = result["classification"] + ". " + r["description"]
+    return save(c, request, p, user, r, "Draft", "RFI-" + uid()[:12].upper())
+
+
+@app.patch(base + "/rfis/{number}")
+def change(
+    number: str,
+    body: Change,
+    request: Request,
+    c=Depends(db),
+    p=Depends(access),
+    user=Depends(member),
+):
+    c.execute("BEGIN IMMEDIATE")
+    row = one(c, "SELECT * FROM rfis WHERE project_id=? AND id=?", p["id"], number)
+    r = json.loads(row["payload"])
+    if body.version != r["version"]:
+        raise HTTPException(409, "Reload to see newer changes")
+    if row["status"] == "Review":
+        if p["role"] not in ("Administrator", "Project Manager", "Reviewer"):
+            raise HTTPException(403, "Reviewer required")
+        if body.status not in ("Approved", "Rejected", "Changes requested"):
+            raise HTTPException(409, "Invalid review decision")
+    elif row["status"] in ("Draft", "Changes requested") and body.status in (
+        "Draft",
+        "Review",
+    ):
+        require_editor(p)
+        r.update(
+            body.model_dump(
+                exclude_unset=True, exclude={"sources", "version", "status"}
+            )
+        )
+        if body.status == "Review" and not all(
+            r[k].strip() for k in ["subject", "description", "question", "reviewer"]
+        ):
+            raise HTTPException(
+                422, "Complete subject, description, question and reviewer"
+            )
+    else:
+        raise HTTPException(409, "Invalid transition")
+    return save(c, request, p, user, r, body.status, number)
+
+
+@app.get(base + "/rfis/{number}/export.pdf")
+def export(number: str, p=Depends(access), c=Depends(db)):
+    row = one(c, "SELECT * FROM rfis WHERE project_id=? AND id=?", p["id"], number)
+    r = json.loads(row["payload"])
+    lines = [p["name"], number + " | " + row["status"], r["date"][:10]] + [
+        k.upper() + "\n" + r[k]
+        for k in ["subject", "reviewer", "description", "question", "cost", "schedule"]
+    ]
+    lines += [
+        "SOURCE   "
+        + e["file_name"]
+        + " / "
+        + e["revision"]
+        + " / "
+        + e["page_or_section"]
+        + " / "
+        + e["section"]
+        + "\n"
+        + e["excerpt"]
+        for e in r["evidence"]
+    ]
+    lines += ["REVIEW HISTORY"] + [
+        x["time"][:19] + "   " + x["status"] + "   " + x["actor"][:10]
+        for x in r["history"]
+    ]
+    import textwrap
+
+    wrapped = [
+        part
+        for line in "\n\n".join(lines).splitlines()
+        for part in textwrap.wrap(line, 76) or [""]
+    ]
+    with fitz.open() as pdf:
+        for i in range(0, len(wrapped), 43):
+            page = pdf.new_page()
+            page.insert_text(
+                (44, 48),
+                "SITECLAUSE    /    REQUEST FOR INFORMATION",
+                fontsize=14,
+                color=(0.08, 0.17, 0.27),
+            )
+            page.insert_text(
+                (44, 85),
+                "\n".join(wrapped[i : i + 43]),
+                fontname="cour",
+                fontsize=10,
+                lineheight=1.5,
+            )
+            page.insert_text(
+                (44, 790),
+                f"Internal review   /   {number}     {i // 43 + 1}",
+                fontsize=9,
+            )
+        return Response(
+            pdf.tobytes(),
+            media_type="application/pdf",
+            headers={"Content-Disposition": f'attachment; filename="{number}.pdf"'},
+        )
+
+
+dist = ROOT / "frontend/dist"
+if dist.exists():
+    app.mount("/", StaticFiles(directory=dist, html=True))

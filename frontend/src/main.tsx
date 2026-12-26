@@ -1,31 +1,780 @@
-import React, {useEffect, useState} from 'react';
-import {createRoot} from 'react-dom/client';
-import {LayoutDashboard, Files, ShieldAlert, ClipboardCheck, Activity as ActivityIcon, Settings, Search, ChevronRight, CheckCircle2, Clock3, Upload, ArrowRight, ExternalLink} from 'lucide-react';
-import './styles.css';
-
-const API=import.meta.env.VITE_API_URL||'';
-type Evidence={file_name:string;revision:string;page_or_section:string;section:string;excerpt:string};
-type Conflict={id:string;category:string;status:string;title:string;affected_scope:string;explanation:string;uncertainty:string;suggested_clarification:string;evidence:Evidence[];linked_rfi?:string};
-type RFI={id:string;number:string;subject:string;status:string;description:string;clarification_requested:string;evidence:Evidence[]};
-const get=async(path:string)=> (await fetch(API+path)).json();
-
-function App(){
- const [page,setPage]=useState('Overview'); const [summary,setSummary]=useState<any>(); const [docs,setDocs]=useState<any[]>([]); const [conflicts,setConflicts]=useState<Conflict[]>([]); const [rfis,setRfis]=useState<RFI[]>([]); const [activity,setActivity]=useState<any[]>([]); const [evaluation,setEvaluation]=useState<any>(); const [selected,setSelected]=useState<Conflict|null>(null); const [notice,setNotice]=useState('');
- useEffect(()=>{Promise.all([get('/api/projects/bayview/summary'),get('/api/projects/bayview/documents'),get('/api/projects/bayview/conflicts'),get('/api/projects/bayview/rfis'),get('/api/projects/bayview/activity'),get('/api/evaluation')]).then(([s,d,c,r,a,e])=>{setSummary(s);setDocs(d.items);setConflicts(c.items);setRfis(r.items);setActivity(a.items);setEvaluation(e)})},[]);
- const nav=[['Overview',LayoutDashboard],['Documents',Files],['AI search',Search],['Conflict detection',ShieldAlert],['RFI workspace',ClipboardCheck],['Audit history',ActivityIcon],['Evaluation',CheckCircle2],['Settings',Settings]] as const;
- const detect=async(c:Conflict)=>{const x=await (await fetch(`${API}/api/projects/bayview/conflicts/${c.id}/detect`,{method:'POST'})).json();setSelected(x.conflict);setNotice(`Workflow ${x.workflow_id} completed — evidence validated.`)};
- const draft=async()=>{const x=await (await fetch(`${API}/api/projects/bayview/conflicts/C-001/draft-rfi`,{method:'POST'})).json();setRfis([x.rfi]);setPage('RFI workspace');setNotice('RFI draft created for human review.')};
- const approve=async()=>{await fetch(`${API}/api/projects/bayview/rfis/RFI-001`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:'approved'})});setRfis(rfis.map(r=>({...r,status:'approved'})));setNotice('RFI-001 approved locally. No external transmission occurred.')};
- return <div className="app"><aside><div className="brand"><div className="brandmark">S</div><div><strong>SiteClause</strong><small>AI</small></div></div><div className="workspace"><span>WORKSPACE</span><b>Bayview Medical Center</b><small>Expansion · Demo project</small></div><nav>{nav.map(([label,Icon])=><button className={page===label?'active':''} onClick={()=>setPage(label)} key={label}><Icon size={17}/>{label}</button>)}</nav><div className="user"><div className="avatar">AM</div><div><b>Recruiter Demo</b><small>Read-only demo mode</small></div><span>⌄</span></div></aside><main><header><div className="crumb">Projects <ChevronRight size={14}/> Bayview Medical Center Expansion</div><div className="header-actions"><span className="demo-pill">FICTIONAL DEMO DATA</span><button className="secondary" onClick={()=>setPage('Overview')}>Explore Live Demo</button><button className="iconbtn"><Search size={18}/></button><div className="avatar orange">AM</div></div></header><div className="content">{notice&&<div className="notice"><CheckCircle2 size={16}/>{notice}<button onClick={()=>setNotice('')}>×</button></div>}{page==='Overview'&&<Overview summary={summary} conflicts={conflicts} rfis={rfis} setPage={setPage} setSelected={setSelected}/>} {page==='Documents'&&<Documents docs={docs}/>} {page==='AI search'&&<AISearch/>} {page==='Conflict detection'&&<Conflicts conflicts={conflicts} selected={selected} setSelected={setSelected} detect={detect} draft={draft}/>} {page==='RFI workspace'&&<RFIs rfis={rfis} approve={approve}/>} {page==='Audit history'&&<AuditActivity items={activity}/>} {page==='Evaluation'&&<Evaluation data={evaluation}/>} {page==='Settings'&&<SettingsPage/>}</div></main></div>
+import { useState, useEffect } from "react";
+import { createRoot } from "react-dom/client";
+import {
+  Building2,
+  Files,
+  Search,
+  Columns2,
+  ClipboardCheck,
+  History,
+  Library,
+  ChartColumn,
+  Settings,
+  ArrowUpRight,
+  LayoutDashboard,
+} from "lucide-react";
+import "./styles.css";
+const API = (import.meta as any).env.VITE_API_URL || "";
+const nav = [
+  "Overview",
+  "Projects",
+  "Documents",
+  "AI search",
+  "Compare",
+  "RFIs",
+  "Audit history",
+  "Public explorer",
+  "Evaluation",
+  "Settings",
+];
+const icons = [
+  LayoutDashboard,
+  Building2,
+  Files,
+  Search,
+  Columns2,
+  ClipboardCheck,
+  History,
+  Library,
+  ChartColumn,
+  Settings,
+];
+type Item = Record<string, any>;
+function App() {
+  const [page, setPage] = useState(0),
+    [data, D] = useState<Item>(),
+    [projects, P] = useState<Item[]>([]),
+    [message, M] = useState(""),
+    [busy, B] = useState(false),
+    [pid, I] = useState(sessionStorage.project || ""),
+    [result, R] = useState<Item>(),
+    [sources, S] = useState<Item[]>([]),
+    [selected, T] = useState<Item[]>([]),
+    [rfi, F] = useState<Item>(),
+    [filter, Q] = useState(""),
+    [catalog, C] = useState<Item[]>([]),
+    [metrics, E] = useState<Item>({}),
+    [status, H] = useState(""),
+    [pair, W] = useState<Item>();
+  const base = "/api/projects/" + pid;
+  function go(i: number) {
+    setPage(i);
+    M("");
+    Q("");
+    S([]);
+    H("");
+    window.scrollTo(0, 0);
+  }
+  async function call(
+    path: string,
+    body?: any,
+    method = body ? "POST" : "GET",
+  ) {
+    const file = body instanceof FormData;
+    const res = await fetch(API + path, {
+      method,
+      headers: {
+        Authorization: "Bearer " + (sessionStorage.token || ""),
+        ...(file ? {} : { "Content-Type": "application/json" }),
+      },
+      body: file ? body : JSON.stringify(body),
+    });
+    if (!res.ok) {
+      if (res.status === 401) {
+        sessionStorage.clear();
+        D(undefined);
+      }
+      const err = await res.json().catch(() => ({}));
+      throw Error(
+        typeof err.detail === "string"
+          ? err.detail
+          : "Check your inputs and try again.",
+      );
+    }
+    if (path.endsWith(".pdf")) {
+      const url = URL.createObjectURL(await res.blob());
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = rfi?.id + ".pdf";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      return;
+    }
+    return res.json();
+  }
+  async function run(fn: () => Promise<any>) {
+    B(true);
+    M("");
+    try {
+      await fn();
+    } catch (e) {
+      M(String(e));
+    } finally {
+      B(false);
+    }
+  }
+  async function load(id?: string, reset = false) {
+    const list = await call("/api/projects");
+    P(list);
+    const next = id || list[0]?.id || "";
+    if (reset) {
+      R(undefined);
+      F(undefined);
+      T([]);
+      W(undefined);
+      go(next ? 0 : 1);
+    }
+    I(next);
+    sessionStorage.project = next;
+    D(next ? await call("/api/projects/" + next + "/summary") : {});
+  }
+  async function demo() {
+    const d = await call("/api/demo", {});
+    sessionStorage.token = d.token;
+    await load(d.project, true);
+  }
+  useEffect(() => {
+    run(async () => {
+      C(await call("/api/catalog"));
+      E(await call("/api/evaluation"));
+      if (sessionStorage.token) await load(pid, true);
+    });
+  }, []);
+  const docs: Item[] = data?.documents || [],
+    findings: Item[] = data?.findings || [],
+    rfis: Item[] = data?.rfis || [];
+  const blocks = [
+    "Indexed documents",
+    "Evidence passages",
+    "Potential discrepancies",
+    "Awaiting review",
+  ];
+  const counts = [
+    docs.filter((x) => x.status === "indexed").length,
+    data?.passages,
+    findings.filter((x) => x.conflict).length,
+    rfis.filter((x) => x.status === "Review").length,
+  ];
+  const match = (x: string) => x.toLowerCase().includes(filter.toLowerCase());
+  const searchBox = (
+    <input
+      aria-label="Filter"
+      placeholder="Filter by name or reference…"
+      value={filter}
+      onChange={(e) => Q(e.target.value)}
+    />
+  );
+  function excerpt(x: Item, open = true) {
+    return (
+      <article key={x.chunk_id}>
+        <small>
+          {x.file_name} · {x.revision}
+        </small>
+        <h3>
+          {x.page_or_section} · {x.section}
+        </h3>
+        <blockquote>{x.excerpt}</blockquote>
+        {open && (
+          <button
+            onClick={() =>
+              run(async () => {
+                const all = await call(base + "/documents/" + x.document_id);
+                S(all.filter((v: Item) => v.chunk_id === x.chunk_id));
+                if (!all.length)
+                  M("Source removed. The RFI retains its evidence snapshot.");
+              })
+            }
+          >
+            Inspect source
+          </button>
+        )}
+      </article>
+    );
+  }
+  async function draft(e: Item[] = []) {
+    const x = await call(base + "/rfis", { sources: e.map((v) => v.chunk_id) });
+    await load(pid);
+    F(x);
+    go(5);
+  }
+  function comparison(x: Item) {
+    return (
+      <section key={x.evidence.map((e: Item) => e.chunk_id).join()}>
+        <small>
+          Scope check ·{" "}
+          {x.scope_differences.join(", ") || "No explicit difference found"}
+        </small>
+        <h2>{x.classification}</h2>
+        <div className="grid">{x.evidence.map((v: Item) => excerpt(v))}</div>
+        <p>{x.uncertainty}</p>
+        <button
+          className="primary"
+          onClick={() => run(() => draft(x.evidence))}
+        >
+          Draft RFI
+        </button>
+      </section>
+    );
+  }
+  const login = (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        const body = Object.fromEntries(new FormData(e.currentTarget));
+        const action = (e.nativeEvent as SubmitEvent).submitter?.getAttribute(
+          "value",
+        );
+        run(async () => {
+          const x = await call("/api/auth/" + action, body);
+          sessionStorage.token = x.token;
+          await load("", true);
+        });
+      }}
+    >
+      <h2>Project account</h2>
+      <p>Sessions last 12 hours. Hosted accounts and data are temporary.</p>
+      <label>
+        Email
+        <input name="email" type="email" required />
+      </label>
+      <label>
+        Password
+        <input name="password" type="password" minLength={10} required />
+      </label>
+      <button value="login">Sign in</button>
+      <button value="register">Register</button>
+    </form>
+  );
+  const brand = (
+    <h2 className="brand">
+      <Building2 /> SiteClause <em>AI</em>
+    </h2>
+  );
+  const note = <div role="status">{busy ? "Working…" : message}</div>;
+  if (!data)
+    return (
+      <main className="welcome">
+        {brand}
+        <div className="hero">
+          <small>Construction contract intelligence</small>
+          <h1>From conflicting clauses to a clear question.</h1>
+          <p>
+            Compare requirements, trace each finding to its source and prepare a
+            request for information for human review.
+          </p>
+          <button className="primary" disabled={busy} onClick={() => run(demo)}>
+            Explore Live Demo <ArrowUpRight size={18} />
+          </button>
+          <p>Fictional project · Private session · No sign-up</p>
+        </div>
+        {note}
+        {login}
+      </main>
+    );
+  async function change(status: string) {
+    const body: Item = { version: rfi?.version, status };
+    if (rfi?.status !== "Review")
+      for (const k of [
+        "subject",
+        "description",
+        "reviewer",
+        "question",
+        "cost",
+        "schedule",
+      ])
+        body[k] = rfi?.[k];
+    const saved = await call(base + "/rfis/" + rfi?.id, body, "PATCH");
+    F(saved);
+    await load(pid);
+    M("Saved · " + status);
+  }
+  return (
+    <div className="shell">
+      <aside>
+        {brand}
+        <small>Workspace</small>
+        <h3>{data.project?.name || "Choose project"}</h3>
+        <nav>
+          {nav.map((n, i) => {
+            const Icon = icons[i];
+            return (
+              <button
+                key={n}
+                disabled={!pid && ![1, 7, 8, 9].includes(i)}
+                aria-current={i === page ? "page" : undefined}
+                onClick={() => go(i)}
+              >
+                <Icon size={18} />
+                {n}
+              </button>
+            );
+          })}
+        </nav>
+        <button
+          onClick={() =>
+            run(async () => {
+              await call("/api/auth/logout", {});
+              sessionStorage.clear();
+              location.reload();
+            })
+          }
+        >
+          Sign out
+        </button>
+      </aside>
+      <main>
+        <header>
+          <small>
+            {data.project?.role} / {data.project?.name}
+          </small>
+          <span>
+            {data.temporary
+              ? "Temporary demo · Public data only"
+              : "Local workspace"}
+          </span>
+        </header>
+        <h1>{nav[page]}</h1>
+        {note}
+        <fieldset disabled={busy}>
+          {page === 0 && (
+            <>
+              <div className="grid stats">
+                {blocks.map((n, i) => (
+                  <button key={n} onClick={() => go([2, 3, 4, 5][i])}>
+                    <strong>{counts[i]}</strong>
+                    {n}
+                  </button>
+                ))}
+              </div>
+              <div className="hero">
+                <small>
+                  {docs.some((x) => x.doc_type === "Fictional excerpt")
+                    ? "Fictional project · Bayview"
+                    : "Project review"}
+                </small>
+                <h2>{data.project.name}</h2>
+                <p>
+                  {findings.length
+                    ? "Compare the cited values and conditions. Ask for clarification before choosing a requirement."
+                    : "Open the library to inspect your evidence."}
+                </p>
+                <button
+                  className="primary"
+                  onClick={() => go(findings.length ? 4 : 2)}
+                >
+                  {findings.length ? "Review evidence" : "Open documents"}
+                </button>
+                <button onClick={() => go(3)}>Search project</button>
+              </div>
+              <h2>Review activity</h2>
+              {data.events.length === 0 && (
+                <p>Saved decisions and searches will appear here.</p>
+              )}
+            </>
+          )}
+          {page === 1 && (
+            <>
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  const name = new FormData(e.currentTarget).get("name");
+                  run(async () =>
+                    load((await call("/api/projects", { name })).id, true),
+                  );
+                }}
+              >
+                <label>
+                  Project name
+                  <input name="name" required maxLength={120} />
+                </label>
+                <button className="primary">Create project</button>
+              </form>
+              {projects.map((x) => (
+                <button key={x.id} onClick={() => run(() => load(x.id, true))}>
+                  {x.name}
+                </button>
+              ))}
+            </>
+          )}
+          {page === 2 && (
+            <>
+              {data.temporary ? (
+                <p>
+                  Uploads are available in the local installation. Use fictional
+                  excerpts here.
+                </p>
+              ) : (
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    const f = new FormData(e.currentTarget),
+                      rev = String(f.get("revision"));
+                    f.delete("revision");
+                    run(async () => {
+                      const x = await call(
+                        base + "/upload?revision=" + encodeURIComponent(rev),
+                        f,
+                      );
+                      await load(pid);
+                      M(x.error || x.status);
+                    });
+                  }}
+                >
+                  <label>
+                    Authorized files only · PDF, DOCX, CSV, XLSX, TXT up to 25
+                    MB
+                    <input required name="file" type="file" />
+                  </label>
+                  <label>
+                    Revision
+                    <input name="revision" required defaultValue="Rev 1" />
+                  </label>
+                  <button className="primary">Upload and index</button>
+                </form>
+              )}
+              {searchBox}
+              {!docs.length && <p>No indexed documents yet.</p>}
+              {docs
+                .filter((d) => match(d.file_name))
+                .map((d) => (
+                  <article key={d.id}>
+                    <small>
+                      {d.doc_type} · {d.revision} · {d.status}
+                    </small>
+                    <h3>{d.file_name}</h3>
+                    {d.error || (
+                      <button
+                        onClick={() =>
+                          run(async () =>
+                            S(await call(base + "/documents/" + d.id)),
+                          )
+                        }
+                      >
+                        View passages
+                      </button>
+                    )}
+                    <button
+                      onClick={() => {
+                        if (
+                          confirm(
+                            "Remove document and search index? Saved RFI evidence is retained.",
+                          )
+                        )
+                          run(async () => {
+                            await call(
+                              base + "/documents/" + d.id,
+                              undefined,
+                              "DELETE",
+                            );
+                            await load(pid, true);
+                          });
+                      }}
+                    >
+                      Remove
+                    </button>
+                  </article>
+                ))}
+            </>
+          )}
+          {page === 3 && (
+            <>
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  const b = Object.fromEntries(new FormData(e.currentTarget));
+                  R(undefined);
+                  run(async () => {
+                    R(await call(base + "/ask", { ...b, live: !!b.live }));
+                    await load(pid);
+                  });
+                }}
+              >
+                <label>
+                  Ask about project requirements
+                  <input
+                    name="question"
+                    required
+                    defaultValue="What concrete strength is required for parking columns?"
+                  />
+                </label>
+                <select name="document" aria-label="Document">
+                  <option value="">All documents</option>
+                  {docs.map((d) => (
+                    <option value={d.id} key={d.id}>
+                      {d.file_name} · {d.revision}
+                    </option>
+                  ))}
+                </select>
+                {!data.temporary && (
+                  <>
+                    <select name="mode" aria-label="Retrieval mode">
+                      {["hybrid_rerank", "vector", "keyword", "hybrid"].map(
+                        (m) => (
+                          <option key={m}>{m}</option>
+                        ),
+                      )}
+                    </select>
+                    <label>
+                      <input type="checkbox" name="live" />
+                      Use configured model for quote selection
+                    </label>
+                  </>
+                )}
+                <button className="primary">Search</button>
+              </form>
+              {result && (
+                <>
+                  <small>
+                    {result.provider} · {result.trace.mode} ·{" "}
+                    {result.trace.total_ms} ms
+                  </small>
+                  <h2>
+                    {result.abstained ? "Unanswered" : "Closest source excerpt"}
+                  </h2>
+                  <p>{result.answer}</p>
+                  {result.evidence.map((v: Item) => excerpt(v))}
+                </>
+              )}
+            </>
+          )}
+          {page === 4 && (
+            <>
+              <p>
+                First 40 passages · up to 20 candidate pairs. Select any two
+                passages in Documents for manual comparison.
+              </p>
+              {selected.length > 0 && (
+                <button
+                  disabled={selected.length !== 2}
+                  onClick={() =>
+                    run(async () =>
+                      W(
+                        await call(
+                          base +
+                            "/compare?left=" +
+                            selected[0].chunk_id +
+                            "&right=" +
+                            selected[1].chunk_id,
+                        ),
+                      ),
+                    )
+                  }
+                >
+                  Compare selected ({selected.length}/2)
+                </button>
+              )}
+              {pair && comparison(pair)}
+              {!findings.length && (
+                <p>
+                  No automatic matches. Coverage is limited to supported
+                  numerical clauses.
+                </p>
+              )}
+              {findings.map(comparison)}
+            </>
+          )}
+          {page === 5 && (
+            <>
+              <button onClick={() => run(() => draft())}>
+                Create manual RFI
+              </button>
+              {searchBox}
+              <select
+                aria-label="Status"
+                value={status}
+                onChange={(e) => H(e.target.value)}
+              >
+                <option value="">All statuses</option>
+                {[
+                  "Draft",
+                  "Review",
+                  "Approved",
+                  "Rejected",
+                  "Changes requested",
+                ].map((v) => (
+                  <option key={v}>{v}</option>
+                ))}
+              </select>
+              {rfis
+                .filter(
+                  (x) =>
+                    match(x.subject + x.id) && (!status || status === x.status),
+                )
+                .map((x) => (
+                  <article key={x.id}>
+                    <button onClick={() => F(x)}>
+                      {x.id} · {x.subject || "Untitled"} / {x.status}
+                    </button>
+                  </article>
+                ))}
+              {!rfis.length && (
+                <p>Draft from a comparison or start a manual request.</p>
+              )}
+              {rfi && (
+                <section>
+                  <small>
+                    {rfi.id} · {rfi.status} · Version {rfi.version}
+                  </small>
+                  <h2>{data.project.name}</h2>
+                  {Object.entries({
+                    subject: "Subject",
+                    reviewer: "Responsible reviewer",
+                    description: "Description",
+                    question: "Clarification requested",
+                    cost: "Cost impact",
+                    schedule: "Schedule impact",
+                  }).map(([k, label]) => (
+                    <label key={k}>
+                      {label}
+                      <textarea
+                        rows={k === "description" ? 4 : 2}
+                        readOnly={
+                          !["Draft", "Changes requested"].includes(rfi.status)
+                        }
+                        value={rfi[k]}
+                        onChange={(e) => F({ ...rfi, [k]: e.target.value })}
+                      />
+                    </label>
+                  ))}
+                  {rfi.evidence.map((x: Item) => excerpt(x))}
+                  {(rfi.status === "Review"
+                    ? ["Approved", "Rejected", "Changes requested"]
+                    : ["Draft", "Changes requested"].includes(rfi.status)
+                      ? ["Draft", "Review"]
+                      : []
+                  ).map((s, i) => (
+                    <button
+                      className={i === 0 ? "primary" : ""}
+                      key={s}
+                      onClick={() => run(() => change(s))}
+                    >
+                      {
+                        (
+                          {
+                            Draft: "Save draft",
+                            Review: "Submit for review",
+                            Approved: "Approve",
+                            Rejected: "Reject",
+                            "Changes requested": "Request changes",
+                          } as Item
+                        )[s]
+                      }
+                    </button>
+                  ))}
+                  <button
+                    onClick={() =>
+                      run(() => call(base + "/rfis/" + rfi.id + "/export.pdf"))
+                    }
+                  >
+                    Export saved PDF
+                  </button>
+                  <p>Internal decision only. No external transmission.</p>
+                  {rfi.history.map((x: Item) => (
+                    <details key={x.time}>
+                      <summary>
+                        {x.time} · {x.status}
+                      </summary>
+                      {x.snapshot.subject} / {x.snapshot.description} /{" "}
+                      {x.snapshot.question}
+                    </details>
+                  ))}
+                </section>
+              )}
+            </>
+          )}
+          {[0, 6].includes(page) &&
+            data.events?.slice(0, page === 0 ? 3 : 100).map((x: Item) => (
+              <article key={x.id}>
+                <small>
+                  {new Date(x.created_at).toLocaleString()} ·{" "}
+                  {x.actor.slice(0, 8)}
+                </small>
+                <h3>{x.action}</h3>
+                {x.target} · {JSON.parse(x.payload).duration_ms} ms
+              </article>
+            ))}
+          {page === 7 && (
+            <>
+              <p>
+                {catalog.length} public references · Search titles and
+                disciplines. Open the publisher’s PDF to inspect requirements.
+                Guide alternatives require project selection.
+              </p>
+              {searchBox}
+              {catalog
+                .filter((x) => match([x.id, x.title, x.discipline].join(" ")))
+                .map((x) => (
+                  <article key={x.id}>
+                    <small>
+                      {x.publisher} · {x.id} · {x.date} · {x.revision}
+                    </small>
+                    <h3>{x.title}</h3>
+                    <p>
+                      {x.discipline} · {x.pages} pages
+                    </p>
+                    <a href={x.url} target="_blank" rel="noreferrer">
+                      Open original PDF ↗
+                    </a>
+                  </article>
+                ))}
+            </>
+          )}
+          {page === 8 && (
+            <>
+              <p>
+                Local automated evaluation · 100 source-derived lexical lookups
+                over public PDFs, 120 controlled comparison cases, 25 template
+                drafts and 30 absent term probes. No human grading.
+              </p>
+              <div className="grid">
+                {Object.entries(metrics).map(([k, v]) => (
+                  <article key={k}>
+                    <small>{k}</small>
+                    <h2>{Number(Number(v).toFixed(3))}</h2>
+                  </article>
+                ))}
+              </div>
+            </>
+          )}
+          {page === 9 && (
+            <section>
+              <h2>Processing</h2>
+              <p>
+                {data.temporary
+                  ? "Keyword retrieval and deterministic comparison. Temporary storage. Hosted inference disabled."
+                  : "Local SQLite. Search results identify active retrieval and model fallback."}
+              </p>
+              <h2>External systems</h2>
+              <p>Mock connector · Disconnected. No external RFI delivery.</p>
+            </section>
+          )}
+        </fieldset>
+      </main>
+      {sources.length > 0 && (
+        <dialog open aria-label="Source passages">
+          <button onClick={() => S([])}>Close</button>
+          {sources.map((x) => (
+            <div key={x.chunk_id}>
+              {excerpt(x, false)}
+              <button
+                onClick={() => {
+                  T(
+                    [
+                      ...selected.filter((y) => y.chunk_id !== x.chunk_id),
+                      x,
+                    ].slice(-2),
+                  );
+                  S([]);
+                  go(4);
+                }}
+              >
+                Select for comparison
+              </button>
+            </div>
+          ))}
+        </dialog>
+      )}
+    </div>
+  );
 }
-function Title({eyebrow,title,sub,action}:{eyebrow:string;title:string;sub:string;action?:React.ReactNode}){return <div className="title"><div><div className="eyebrow">{eyebrow}</div><h1>{title}</h1><p>{sub}</p></div>{action}</div>}
-function Overview({summary,conflicts,rfis,setPage,setSelected}:any){return <><Title eyebrow="PROJECT OVERVIEW" title="Good morning, Abdul" sub="Here’s what needs your attention across Bayview Medical Center Expansion." action={<button className="primary" onClick={()=>setPage('Documents')}><Upload size={16}/>Upload documents</button>}/><div className="project-banner"><div><span className="label">ACTIVE PROJECT</span><h2>Bayview Medical Center Expansion</h2><p>Oakland, CA <span>•</span> Project ID BYV-2026 <span>•</span> Updated just now</p></div><div className="progress"><b>Document coverage</b><strong>78%</strong><div><i/></div><small>4 of 5 core document groups indexed</small></div></div><div className="stats"><Stat label="Indexed documents" value={summary?.documents??'—'} meta="Across 4 document types" icon={<Files/>}/><Stat label="Open conflicts" value={summary?.open_conflicts??'—'} meta="1 requires review" icon={<ShieldAlert/>} warn/><Stat label="Draft RFIs" value={summary?.draft_rfis??'—'} meta="Awaiting project manager" icon={<ClipboardCheck/>}/><Stat label="Evidence passages" value={summary?.indexed_passages??'—'} meta="Page-aware citations" icon={<Search/>}/></div><div className="grid2"><section className="card"><div className="cardhead"><div><h3>Needs your review</h3><p>Prioritized by workflow status</p></div><button className="textbtn" onClick={()=>setPage('Conflict detection')}>View all <ArrowRight size={15}/></button></div>{conflicts.map((c:Conflict)=><div className="listrow" key={c.id} onClick={()=>{setSelected(c);setPage('Conflict detection')}}><div className="statusdot red"><ShieldAlert size={15}/></div><div><b>{c.title}</b><small>{c.id} · {c.category}</small></div><span className="tag danger">Open</span><ChevronRight size={16}/></div>)}</section><section className="card"><div className="cardhead"><div><h3>Recent activity</h3><p>Traceable actions in this project</p></div><button className="textbtn" onClick={()=>setPage('Audit history')}>Audit log <ArrowRight size={15}/></button></div><div className="timeline"><div><span className="dot orangeDot"/><p><b>Conflict detected</b><small>Parking column concrete strength · 12 min ago</small></p></div><div><span className="dot blueDot"/><p><b>4 documents indexed</b><small>Document processing workflow · 18 min ago</small></p></div><div><span className="dot grayDot"/><p><b>RFI-001 draft saved</b><small>Project Engineer · 24 min ago</small></p></div></div></section></div></>}
-function Stat({label,value,meta,icon,warn}:{label:string;value:any;meta:string;icon:React.ReactNode;warn?:boolean}){return <div className="stat"><div className={warn?'staticon warn':'staticon'}>{icon}</div><div><small>{label}</small><strong>{value}</strong><span>{meta}</span></div></div>}
-function AISearch(){const [q,setQ]=useState('');const [rows,setRows]=useState<any[]>([]);const [trace,setTrace]=useState<any>();const run=async()=>{if(!q.trim())return;const r=await (await fetch(`${API}/api/projects/bayview/search`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:q,mode:'hybrid'})})).json();setRows(r.items||[]);setTrace(r.trace)};return <><Title eyebrow="AI DOCUMENT SEARCH" title="Ask the project record" sub="Hybrid semantic + keyword retrieval with source metadata preserved."/><div className="search large"><Search size={16}/><input value={q} onChange={e=>setQ(e.target.value)} onKeyDown={e=>e.key==='Enter'&&run()} placeholder="e.g. What concrete strength is required for parking columns?"/><button className="primary" onClick={run}>Search</button></div>{trace&&<div className="notice"><CheckCircle2 size={16}/>Retrieved {trace.count} passages in {trace.latency_ms} ms · {trace.embedding?.model||'keyword index'}</div>}<section className="card evidence-results">{rows.map((e:any)=><div className="evidence" key={e.chunk_id}><div className="evtop"><span className="fileicon">SRC</span><b>{e.file_name}</b><span className="rev">score {e.score}</span></div><div className="location">{e.section} · {e.page_or_section} · {e.revision}</div><blockquote>“{e.excerpt}”</blockquote></div>)}</section></>}
-function Documents({docs}:any){return <><Title eyebrow="DOCUMENT LIBRARY" title="Project documents" sub="Search, inspect and track the revisions that inform project decisions." action={<button className="primary"><Upload size={16}/>Upload document</button>}/><div className="toolbar"><div className="search"><Search size={16}/><input placeholder="Search documents, sections, or requirements"/></div><button className="filter">All types⌄</button><button className="filter">All revisions⌄</button></div><section className="card tablecard"><table><thead><tr><th>Document</th><th>Type</th><th>Revision</th><th>Indexed</th><th>Status</th><th/></tr></thead><tbody>{docs.map((d:any)=><tr key={d.id}><td><div className="docname"><div className="fileicon">PDF</div><div><b>{d.file_name}</b><small>{d.id}</small></div></div></td><td>{d.type}</td><td><span className="revision">{d.revision}</span></td><td>{d.date}</td><td><span className="tag success">{d.status}</span></td><td><ChevronRight size={16}/></td></tr>)}</tbody></table></section></>}
-function Conflicts({conflicts,selected,setSelected,detect,draft}:any){const c=selected||conflicts[0];return <><Title eyebrow="CONFLICT DETECTION" title="Review conflicting requirements" sub="Compare source evidence before a human decision is made." action={<button className="secondary" onClick={()=>detect(c)}><ShieldAlert size={16}/>Run detection</button>}/><div className="split"><section className="card conflict-list"><div className="cardhead"><div><h3>Detected conflicts <span className="count">{conflicts.length}</span></h3><p>Evidence-backed and project-scoped</p></div><button className="filter">Open⌄</button></div>{conflicts.map((x:Conflict)=><button className={c?.id===x.id?'conflictitem selected':'conflictitem'} onClick={()=>setSelected(x)} key={x.id}><span className="severity">!</span><div><b>{x.title}</b><small>{x.id} · {x.category}</small></div><span className="tag danger">Open</span></button>)}</section>{c&&<section className="card detail"><div className="detailhead"><div><span className="tag danger">Open conflict</span><h2>{c.title}</h2><p>{c.affected_scope}</p></div><span className="id">{c.id}</span></div><div className="explain"><b>What we found</b><p>{c.explanation}</p></div><div className="evidencehead"><h3>Supporting evidence</h3><span>2 source passages</span></div><div className="evidencegrid">{c.evidence.slice(0,2).map((e:Evidence,i:number)=><div className="evidence" key={e.file_name}><div className="evtop"><span className="fileicon">PDF</span><b>{e.file_name}</b><span className="rev">{e.revision}</span></div><div className="location">{e.section} <span>·</span> {e.page_or_section}</div><blockquote>“{e.excerpt}”</blockquote><button className="textbtn">Open source <ExternalLink size={13}/></button></div>)}</div><div className="uncertainty"><Clock3 size={16}/><div><b>Human judgment required</b><p>{c.uncertainty}</p></div></div><div className="detailactions"><button className="secondary" onClick={()=>detect(c)}>Validate evidence</button><button className="primary" onClick={draft}>Draft RFI <ArrowRight size={15}/></button></div></section>}</div></>}
-function RFIs({rfis,approve}:any){const r=rfis[0];return <><Title eyebrow="RFI WORKSPACE" title="Requests for Information" sub="Prepare, review and approve clarification requests before external transmission." action={<button className="primary">Create RFI</button>}/><div className="tabs"><span className="active">All <b>1</b></span><span>Drafts</span><span>In review</span><span>Approved</span></div>{r&&<section className="card rfi-card"><div className="rfihead"><div><span className="tag warning">{r.status.replace('_',' ')}</span><h2>{r.number} · {r.subject}</h2><p>Created from conflict C-001 · Specification section {r.specification_section}</p></div><button className="secondary" onClick={()=>window.open(`${API}/api/projects/bayview/rfis/${r.id}/export.pdf`,'_blank')}>Export PDF</button></div><div className="rfi-body"><div><label>DESCRIPTION</label><p>{r.description}</p><label>CLARIFICATION REQUESTED</label><div className="callout">{r.clarification_requested}</div><label>SOURCE EVIDENCE</label>{r.evidence.map((e:Evidence)=><div className="source-line" key={e.file_name}><span className="fileicon">PDF</span><div><b>{e.file_name}</b><small>{e.section} · {e.page_or_section} · {e.revision}</small></div><ExternalLink size={14}/></div>)}</div><aside className="approval"><label>APPROVAL CHECKPOINT</label><div className="approvalstep done"><CheckCircle2/><div><b>Draft generated</b><small>Evidence citations attached</small></div></div><div className="approvalstep current"><Clock3/><div><b>Project Manager review</b><small>Human approval required</small></div></div><div className="approvalstep"><div className="emptycircle"/><div><b>External transmission</b><small>Blocked until explicit authorization</small></div></div><button className="primary full" onClick={approve}>Approve draft</button><button className="textbtn center">Request changes</button></aside></div></section>}</>}
-function AuditActivity({items}:any){return <><Title eyebrow="AUDIT HISTORY" title="Activity and trace" sub="A chronological record of workflow decisions and human checkpoints."/><section className="card tablecard"><table><thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Target</th><th>Status</th></tr></thead><tbody>{(items||[]).map((x:any,i:number)=><tr key={i}><td>{x.time}</td><td><b>{x.actor}</b></td><td>{x.action}</td><td>{x.target}</td><td><span className="tag success">Recorded</span></td></tr>)}</tbody></table></section></>}
-function Evaluation({data}:any){return <><Title eyebrow="EVALUATION" title="Evaluation dashboard" sub="Small, local fixture measurements are shown with their limitations."/><div className="notice"><CheckCircle2 size={16}/>{data?.disclaimer||'Loading evaluation data'}</div><div className="stats"><Stat label="Retrieval questions" value={data?.sample_size?.questions??'—'} meta="Synthetic/local fixture" icon={<Search/>}/><Stat label="Comparison cases" value={data?.sample_size?.comparison_cases??'—'} meta="Held-out not configured" icon={<ShieldAlert/>}/><Stat label="Live model calls" value="0" meta="Deterministic demo" icon={<Clock3/>}/></div><section className="card tablecard"><table><thead><tr><th>Metric</th><th>Baseline</th><th>Final</th><th>Method</th><th>Evidence</th></tr></thead><tbody>{(data?.metrics||[]).map((m:any)=><tr key={m.name}><td><b>{m.name}</b></td><td>{m.baseline}</td><td><span className="metric">{m.final}</span></td><td>{m.method}</td><td>{m.evidence}</td></tr>)}</tbody></table></section></>}
-function SettingsPage(){return <><Title eyebrow="SETTINGS" title="Workspace settings" sub="Local configuration and integration boundaries."/><section className="card settings"><div><h3>Procore integration</h3><p>MOCK INTEGRATION · No authorized credentials configured</p></div><span className="tag warning">Not connected</span><button className="secondary">Configure adapter</button></section></>}
-createRoot(document.getElementById('root')!).render(<App/>);
+createRoot(document.getElementById("root")!).render(<App />);

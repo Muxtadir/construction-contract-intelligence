@@ -1,0 +1,13 @@
+**
+!backend/
+!backend/app/
+!backend/app/*.py
+!backend/app/*.json
+!backend/requirements.txt
+!frontend/
+!frontend/src/
+!frontend/src/**
+!frontend/index.html
+!frontend/package*.json
+!frontend/tsconfig.json
+!frontend/vite.config.ts

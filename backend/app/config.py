@@ -16,6 +16,6 @@ EMBEDDING_API_KEY = os.getenv("EMBEDDING_API_KEY", "")
 DEMO_MODE = os.getenv("SITECLAUSE_DEMO_MODE", "true").lower() == "true"
 PUBLIC_ORIGIN = os.getenv("PUBLIC_ORIGIN", "")
 MAX_QUERY_CHARS = int(os.getenv("SITECLAUSE_MAX_QUERY_CHARS", "1200"))
-MAX_UPLOAD_BYTES = int(os.getenv("SITECLAUSE_MAX_UPLOAD_BYTES", str(25*1024*1024)))
+MAX_UPLOAD_BYTES = int(os.getenv("SITECLAUSE_MAX_UPLOAD_BYTES", str(25 * 1024 * 1024)))
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
