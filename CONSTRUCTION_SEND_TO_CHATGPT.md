@@ -3,8 +3,10 @@
 ## Project
 
 - Name: SiteClause AI / Construction Contract Intelligence
-- Deployment: NOT DEPLOYED
-- GitHub: NOT PUBLISHED
+- Deployment: LIVE at https://siteclause-ai.onrender.com
+- GitHub: https://github.com/Muxtadir/construction-contract-intelligence
+- GitHub identity: `Muxtadir`, signed/verified with `muqtadir493@gmail.com`
+- Live application commit: `4026bf6`; later documentation commits are also signed/verified
 - Local app: `http://localhost:5174`; API: `http://localhost:8001`
 
 ## Implemented stack
@@ -57,7 +59,7 @@ Raw results: `evaluation/results/retrieval_benchmark.json`, `evaluation/results/
 
 ## Limitations
 
-Results are synthetic/local and not human-validated. Llama 2 is slow and can produce weak structured content. OCR, full RBAC enforcement, PostgreSQL/Alembic, export, Playwright, Docker/CI, and live Procore access remain incomplete.
+Results are synthetic/local and not human-validated. Llama 2 is slow and can produce weak structured content. OCR, full RBAC enforcement, PostgreSQL/Alembic, Playwright coverage, and live Procore access remain incomplete. The public Render deployment uses a free service with temporary SQLite persistence and fictional demo data.
 
 ## Resume bullets
 
@@ -73,3 +75,6 @@ Results are synthetic/local and not human-validated. Llama 2 is slow and can pro
 - Raw results: `evaluation/results/`
 - Source implementation: `backend/app/`
 - Frontend: `frontend/src/`
+- Deployment report: `SITECLAUSE_DEPLOYMENT_REPORT.md`
+- Final verified results: `SITECLAUSE_FINAL_VERIFIED_RESULTS.md`
+- Decision log: `DECISIONS.md`
