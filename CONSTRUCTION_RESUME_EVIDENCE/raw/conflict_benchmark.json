@@ -1,0 +1,1578 @@
+{
+  "sample_size": 100,
+  "accuracy": 0.91,
+  "precision": 0.25,
+  "recall": 1.0,
+  "f1": 0.4,
+  "false_positives": 9,
+  "false_negatives": 0,
+  "confusion_matrix": {
+    "tp": 3,
+    "tn": 88,
+    "fp": 9,
+    "fn": 0
+  },
+  "predictions": [
+    {
+      "id": "C-001",
+      "expected": true,
+      "predicted": true,
+      "details": {
+        "same_scope": true,
+        "conflict": true,
+        "scope_similarity": 0.6,
+        "left_values": [
+          "28 days",
+          "4,000 psi"
+        ],
+        "right_values": [
+          "5,000 psi"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-002",
+      "expected": true,
+      "predicted": true,
+      "details": {
+        "same_scope": true,
+        "conflict": true,
+        "scope_similarity": 0.5833,
+        "left_values": [
+          "28 days",
+          "4,000 psi"
+        ],
+        "right_values": [
+          "5,000 psi"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-003",
+      "expected": true,
+      "predicted": true,
+      "details": {
+        "same_scope": true,
+        "conflict": true,
+        "scope_similarity": 0.6087,
+        "left_values": [
+          "4,000 psi"
+        ],
+        "right_values": [
+          "5,000 psi"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-004",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1923,
+        "left_values": [],
+        "right_values": [
+          "september 18, 2026"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-005",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1923,
+        "left_values": [
+          "september 18, 2026"
+        ],
+        "right_values": [
+          "august 4, 2026"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-006",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1786,
+        "left_values": [
+          "august 4, 2026"
+        ],
+        "right_values": [],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-007",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1852,
+        "left_values": [],
+        "right_values": [],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-008",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1852,
+        "left_values": [],
+        "right_values": [
+          "126 linear feet"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-009",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1852,
+        "left_values": [
+          "126 linear feet"
+        ],
+        "right_values": [
+          "november 30, 2026"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-010",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1667,
+        "left_values": [
+          "november 30, 2026"
+        ],
+        "right_values": [
+          "28 days",
+          "4,000 psi"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-011",
+      "expected": false,
+      "predicted": true,
+      "details": {
+        "same_scope": true,
+        "conflict": true,
+        "scope_similarity": 0.4074,
+        "left_values": [
+          "28 days",
+          "4,000 psi"
+        ],
+        "right_values": [
+          "5,000 psi"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-012",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1515,
+        "left_values": [
+          "5,000 psi"
+        ],
+        "right_values": [],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-013",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1667,
+        "left_values": [],
+        "right_values": [],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-014",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.2,
+        "left_values": [],
+        "right_values": [
+          "september 18, 2026"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-015",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1852,
+        "left_values": [
+          "september 18, 2026"
+        ],
+        "right_values": [
+          "august 4, 2026"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-016",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1786,
+        "left_values": [
+          "august 4, 2026"
+        ],
+        "right_values": [],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-017",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1923,
+        "left_values": [],
+        "right_values": [],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-018",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1786,
+        "left_values": [],
+        "right_values": [
+          "126 linear feet"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-019",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1852,
+        "left_values": [
+          "126 linear feet"
+        ],
+        "right_values": [
+          "november 30, 2026"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-020",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1786,
+        "left_values": [
+          "november 30, 2026"
+        ],
+        "right_values": [
+          "4,000 psi"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-021",
+      "expected": false,
+      "predicted": true,
+      "details": {
+        "same_scope": true,
+        "conflict": true,
+        "scope_similarity": 0.4074,
+        "left_values": [
+          "4,000 psi"
+        ],
+        "right_values": [
+          "5,000 psi"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-022",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1515,
+        "left_values": [
+          "5,000 psi"
+        ],
+        "right_values": [],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-023",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1724,
+        "left_values": [],
+        "right_values": [],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-024",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1923,
+        "left_values": [],
+        "right_values": [
+          "september 18, 2026"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-025",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1852,
+        "left_values": [
+          "september 18, 2026"
+        ],
+        "right_values": [
+          "august 4, 2026"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-026",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1852,
+        "left_values": [
+          "august 4, 2026"
+        ],
+        "right_values": [],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-027",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1852,
+        "left_values": [],
+        "right_values": [],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-028",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1786,
+        "left_values": [],
+        "right_values": [
+          "126 linear feet"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-029",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1923,
+        "left_values": [
+          "126 linear feet"
+        ],
+        "right_values": [
+          "november 30, 2026"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-030",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1667,
+        "left_values": [
+          "november 30, 2026"
+        ],
+        "right_values": [
+          "28 days",
+          "4,000 psi"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-031",
+      "expected": false,
+      "predicted": true,
+      "details": {
+        "same_scope": true,
+        "conflict": true,
+        "scope_similarity": 0.3929,
+        "left_values": [
+          "28 days",
+          "4,000 psi"
+        ],
+        "right_values": [
+          "5,000 psi"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-032",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1562,
+        "left_values": [
+          "5,000 psi"
+        ],
+        "right_values": [],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-033",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1667,
+        "left_values": [],
+        "right_values": [],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-034",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1923,
+        "left_values": [],
+        "right_values": [
+          "september 18, 2026"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-035",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1923,
+        "left_values": [
+          "september 18, 2026"
+        ],
+        "right_values": [
+          "august 4, 2026"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-036",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1786,
+        "left_values": [
+          "august 4, 2026"
+        ],
+        "right_values": [],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-037",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1852,
+        "left_values": [],
+        "right_values": [],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-038",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1852,
+        "left_values": [],
+        "right_values": [
+          "126 linear feet"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-039",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1852,
+        "left_values": [
+          "126 linear feet"
+        ],
+        "right_values": [
+          "november 30, 2026"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-040",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1667,
+        "left_values": [
+          "november 30, 2026"
+        ],
+        "right_values": [
+          "28 days",
+          "4,000 psi"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-041",
+      "expected": false,
+      "predicted": true,
+      "details": {
+        "same_scope": true,
+        "conflict": true,
+        "scope_similarity": 0.4074,
+        "left_values": [
+          "28 days",
+          "4,000 psi"
+        ],
+        "right_values": [
+          "5,000 psi"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-042",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1515,
+        "left_values": [
+          "5,000 psi"
+        ],
+        "right_values": [],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-043",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1667,
+        "left_values": [],
+        "right_values": [],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-044",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.2,
+        "left_values": [],
+        "right_values": [
+          "september 18, 2026"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-045",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1852,
+        "left_values": [
+          "september 18, 2026"
+        ],
+        "right_values": [
+          "august 4, 2026"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-046",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1786,
+        "left_values": [
+          "august 4, 2026"
+        ],
+        "right_values": [],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-047",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1923,
+        "left_values": [],
+        "right_values": [],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-048",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1786,
+        "left_values": [],
+        "right_values": [
+          "126 linear feet"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-049",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1852,
+        "left_values": [
+          "126 linear feet"
+        ],
+        "right_values": [
+          "november 30, 2026"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-050",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1786,
+        "left_values": [
+          "november 30, 2026"
+        ],
+        "right_values": [
+          "4,000 psi"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-051",
+      "expected": false,
+      "predicted": true,
+      "details": {
+        "same_scope": true,
+        "conflict": true,
+        "scope_similarity": 0.4074,
+        "left_values": [
+          "4,000 psi"
+        ],
+        "right_values": [
+          "5,000 psi"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-052",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1515,
+        "left_values": [
+          "5,000 psi"
+        ],
+        "right_values": [],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-053",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1724,
+        "left_values": [],
+        "right_values": [],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-054",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1923,
+        "left_values": [],
+        "right_values": [
+          "september 18, 2026"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-055",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1852,
+        "left_values": [
+          "september 18, 2026"
+        ],
+        "right_values": [
+          "august 4, 2026"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-056",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1852,
+        "left_values": [
+          "august 4, 2026"
+        ],
+        "right_values": [],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-057",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1852,
+        "left_values": [],
+        "right_values": [],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-058",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1786,
+        "left_values": [],
+        "right_values": [
+          "126 linear feet"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-059",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1923,
+        "left_values": [
+          "126 linear feet"
+        ],
+        "right_values": [
+          "november 30, 2026"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-060",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1667,
+        "left_values": [
+          "november 30, 2026"
+        ],
+        "right_values": [
+          "28 days",
+          "4,000 psi"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-061",
+      "expected": false,
+      "predicted": true,
+      "details": {
+        "same_scope": true,
+        "conflict": true,
+        "scope_similarity": 0.3929,
+        "left_values": [
+          "28 days",
+          "4,000 psi"
+        ],
+        "right_values": [
+          "5,000 psi"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-062",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1562,
+        "left_values": [
+          "5,000 psi"
+        ],
+        "right_values": [],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-063",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1667,
+        "left_values": [],
+        "right_values": [],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-064",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1923,
+        "left_values": [],
+        "right_values": [
+          "september 18, 2026"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-065",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1923,
+        "left_values": [
+          "september 18, 2026"
+        ],
+        "right_values": [
+          "august 4, 2026"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-066",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1786,
+        "left_values": [
+          "august 4, 2026"
+        ],
+        "right_values": [],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-067",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1852,
+        "left_values": [],
+        "right_values": [],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-068",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1852,
+        "left_values": [],
+        "right_values": [
+          "126 linear feet"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-069",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1852,
+        "left_values": [
+          "126 linear feet"
+        ],
+        "right_values": [
+          "november 30, 2026"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-070",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1667,
+        "left_values": [
+          "november 30, 2026"
+        ],
+        "right_values": [
+          "28 days",
+          "4,000 psi"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-071",
+      "expected": false,
+      "predicted": true,
+      "details": {
+        "same_scope": true,
+        "conflict": true,
+        "scope_similarity": 0.4074,
+        "left_values": [
+          "28 days",
+          "4,000 psi"
+        ],
+        "right_values": [
+          "5,000 psi"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-072",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1515,
+        "left_values": [
+          "5,000 psi"
+        ],
+        "right_values": [],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-073",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1667,
+        "left_values": [],
+        "right_values": [],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-074",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.2,
+        "left_values": [],
+        "right_values": [
+          "september 18, 2026"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-075",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1852,
+        "left_values": [
+          "september 18, 2026"
+        ],
+        "right_values": [
+          "august 4, 2026"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-076",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1786,
+        "left_values": [
+          "august 4, 2026"
+        ],
+        "right_values": [],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-077",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1923,
+        "left_values": [],
+        "right_values": [],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-078",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1786,
+        "left_values": [],
+        "right_values": [
+          "126 linear feet"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-079",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1852,
+        "left_values": [
+          "126 linear feet"
+        ],
+        "right_values": [
+          "november 30, 2026"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-080",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1786,
+        "left_values": [
+          "november 30, 2026"
+        ],
+        "right_values": [
+          "4,000 psi"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-081",
+      "expected": false,
+      "predicted": true,
+      "details": {
+        "same_scope": true,
+        "conflict": true,
+        "scope_similarity": 0.4074,
+        "left_values": [
+          "4,000 psi"
+        ],
+        "right_values": [
+          "5,000 psi"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-082",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1515,
+        "left_values": [
+          "5,000 psi"
+        ],
+        "right_values": [],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-083",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1724,
+        "left_values": [],
+        "right_values": [],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-084",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1923,
+        "left_values": [],
+        "right_values": [
+          "september 18, 2026"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-085",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1852,
+        "left_values": [
+          "september 18, 2026"
+        ],
+        "right_values": [
+          "august 4, 2026"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-086",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1852,
+        "left_values": [
+          "august 4, 2026"
+        ],
+        "right_values": [],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-087",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1852,
+        "left_values": [],
+        "right_values": [],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-088",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1786,
+        "left_values": [],
+        "right_values": [
+          "126 linear feet"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-089",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1923,
+        "left_values": [
+          "126 linear feet"
+        ],
+        "right_values": [
+          "november 30, 2026"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-090",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1667,
+        "left_values": [
+          "november 30, 2026"
+        ],
+        "right_values": [
+          "28 days",
+          "4,000 psi"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-091",
+      "expected": false,
+      "predicted": true,
+      "details": {
+        "same_scope": true,
+        "conflict": true,
+        "scope_similarity": 0.3929,
+        "left_values": [
+          "28 days",
+          "4,000 psi"
+        ],
+        "right_values": [
+          "5,000 psi"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-092",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1562,
+        "left_values": [
+          "5,000 psi"
+        ],
+        "right_values": [],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-093",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1667,
+        "left_values": [],
+        "right_values": [],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-094",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1923,
+        "left_values": [],
+        "right_values": [
+          "september 18, 2026"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-095",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1923,
+        "left_values": [
+          "september 18, 2026"
+        ],
+        "right_values": [
+          "august 4, 2026"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-096",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1786,
+        "left_values": [
+          "august 4, 2026"
+        ],
+        "right_values": [],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-097",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1852,
+        "left_values": [],
+        "right_values": [],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-098",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1852,
+        "left_values": [],
+        "right_values": [
+          "126 linear feet"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-099",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1852,
+        "left_values": [
+          "126 linear feet"
+        ],
+        "right_values": [
+          "november 30, 2026"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    },
+    {
+      "id": "C-100",
+      "expected": false,
+      "predicted": false,
+      "details": {
+        "same_scope": false,
+        "conflict": false,
+        "scope_similarity": 0.1667,
+        "left_values": [
+          "november 30, 2026"
+        ],
+        "right_values": [
+          "28 days",
+          "4,000 psi"
+        ],
+        "uncertainty": "Human review required; the comparator does not choose a governing requirement."
+      }
+    }
+  ]
+}

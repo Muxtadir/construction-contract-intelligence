@@ -1,0 +1,50 @@
+{
+  "question": "What concrete strength is required for parking structure columns in Bayview Medical Center Expansion?",
+  "result": {
+    "workflow_id": "wf-38aa0cab45",
+    "answer": true,
+    "uncertainty": false,
+    "missing_information": [],
+    "abstained": false,
+    "evidence": [
+      {
+        "chunk_id": "6f32dc33ce9d2c39-0",
+        "document_id": "6f32dc33ce9d2c39",
+        "file_name": "bayview-medical-center-expansion-01.txt",
+        "revision": "Uploaded",
+        "page_or_section": "text",
+        "section": "Section 03 30 00 ",
+        "excerpt": "Bayview Medical Center Expansion Document 01: Concrete Requirement Revision: Rev 0 Section 03 30 00 / 26 05 00 Structural concrete for the parking structure columns shall have a minimum compressive strength of 4,000 psi at 28 days. This original synthetic document is supplied for evaluation of SiteClause AI. It contains no customer data.",
+        "score": 0.84142
+      },
+      {
+        "chunk_id": "2b8302cc27e75ef6-0",
+        "document_id": "2b8302cc27e75ef6",
+        "file_name": "bayview-medical-center-expansion-22.txt",
+        "revision": "Uploaded",
+        "page_or_section": "text",
+        "section": "Section 03 30 00 ",
+        "excerpt": "Bayview Medical Center Expansion Document 22: Concrete-Alt Requirement Revision: Rev 0 Section 03 30 00 / 26 05 00 The structural drawing schedule identifies 5,000 psi concrete for parking structure columns at grid C5. This original synthetic document is supplied for evaluation of SiteClause AI. It contains no customer data.",
+        "score": 0.77972
+      }
+    ],
+    "trace": {
+      "mode": "hybrid",
+      "latency_ms": 146,
+      "count": 3,
+      "embedding": {
+        "provider": "ollama",
+        "model": "nomic-embed-text:latest",
+        "mode": "local",
+        "latency_ms": 141
+      },
+      "model": {
+        "provider": "ollama",
+        "model": "llama2:latest",
+        "mode": "local",
+        "latency_ms": 35662,
+        "workflow_latency_ms": 35810
+      }
+    }
+  }
+}

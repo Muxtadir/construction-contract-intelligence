@@ -1,0 +1,341 @@
+{
+  "documents": 30,
+  "elapsed_seconds": 12.333298332989216,
+  "results": [
+    {
+      "id": "6f32dc33ce9d2c39",
+      "status": "indexed",
+      "chunks": 1,
+      "embedding": {
+        "provider": "ollama",
+        "model": "nomic-embed-text:latest",
+        "mode": "local",
+        "latency_ms": 3628
+      }
+    },
+    {
+      "id": "530d81c7018efd31",
+      "status": "indexed",
+      "chunks": 1,
+      "embedding": {
+        "provider": "ollama",
+        "model": "nomic-embed-text:latest",
+        "mode": "local",
+        "latency_ms": 534
+      }
+    },
+    {
+      "id": "57900cb30b3849d1",
+      "status": "indexed",
+      "chunks": 1,
+      "embedding": {
+        "provider": "ollama",
+        "model": "nomic-embed-text:latest",
+        "mode": "local",
+        "latency_ms": 248
+      }
+    },
+    {
+      "id": "b2194605670e93fa",
+      "status": "indexed",
+      "chunks": 1,
+      "embedding": {
+        "provider": "ollama",
+        "model": "nomic-embed-text:latest",
+        "mode": "local",
+        "latency_ms": 154
+      }
+    },
+    {
+      "id": "f8889ce32e321547",
+      "status": "indexed",
+      "chunks": 1,
+      "embedding": {
+        "provider": "ollama",
+        "model": "nomic-embed-text:latest",
+        "mode": "local",
+        "latency_ms": 125
+      }
+    },
+    {
+      "id": "11e65c653dc82154",
+      "status": "indexed",
+      "chunks": 1,
+      "embedding": {
+        "provider": "ollama",
+        "model": "nomic-embed-text:latest",
+        "mode": "local",
+        "latency_ms": 134
+      }
+    },
+    {
+      "id": "3c8a93c1b66931c6",
+      "status": "indexed",
+      "chunks": 1,
+      "embedding": {
+        "provider": "ollama",
+        "model": "nomic-embed-text:latest",
+        "mode": "local",
+        "latency_ms": 215
+      }
+    },
+    {
+      "id": "3176495057a0036b",
+      "status": "indexed",
+      "chunks": 1,
+      "embedding": {
+        "provider": "ollama",
+        "model": "nomic-embed-text:latest",
+        "mode": "local",
+        "latency_ms": 161
+      }
+    },
+    {
+      "id": "73c0d62d863812b6",
+      "status": "indexed",
+      "chunks": 1,
+      "embedding": {
+        "provider": "ollama",
+        "model": "nomic-embed-text:latest",
+        "mode": "local",
+        "latency_ms": 172
+      }
+    },
+    {
+      "id": "5f08dcc568fa0f82",
+      "status": "indexed",
+      "chunks": 1,
+      "embedding": {
+        "provider": "ollama",
+        "model": "nomic-embed-text:latest",
+        "mode": "local",
+        "latency_ms": 203
+      }
+    },
+    {
+      "id": "b492ca5aee6e008e",
+      "status": "indexed",
+      "chunks": 1,
+      "embedding": {
+        "provider": "ollama",
+        "model": "nomic-embed-text:latest",
+        "mode": "local",
+        "latency_ms": 113
+      }
+    },
+    {
+      "id": "faa85123e382ab2d",
+      "status": "indexed",
+      "chunks": 1,
+      "embedding": {
+        "provider": "ollama",
+        "model": "nomic-embed-text:latest",
+        "mode": "local",
+        "latency_ms": 125
+      }
+    },
+    {
+      "id": "5f29cfa1bf6c7c7c",
+      "status": "indexed",
+      "chunks": 1,
+      "embedding": {
+        "provider": "ollama",
+        "model": "nomic-embed-text:latest",
+        "mode": "local",
+        "latency_ms": 136
+      }
+    },
+    {
+      "id": "a220bfc8803a4fb7",
+      "status": "indexed",
+      "chunks": 1,
+      "embedding": {
+        "provider": "ollama",
+        "model": "nomic-embed-text:latest",
+        "mode": "local",
+        "latency_ms": 158
+      }
+    },
+    {
+      "id": "ce12bac51a2971f5",
+      "status": "indexed",
+      "chunks": 1,
+      "embedding": {
+        "provider": "ollama",
+        "model": "nomic-embed-text:latest",
+        "mode": "local",
+        "latency_ms": 179
+      }
+    },
+    {
+      "id": "67302033b17a4677",
+      "status": "indexed",
+      "chunks": 1,
+      "embedding": {
+        "provider": "ollama",
+        "model": "nomic-embed-text:latest",
+        "mode": "local",
+        "latency_ms": 338
+      }
+    },
+    {
+      "id": "0188b21abe692cd2",
+      "status": "indexed",
+      "chunks": 1,
+      "embedding": {
+        "provider": "ollama",
+        "model": "nomic-embed-text:latest",
+        "mode": "local",
+        "latency_ms": 634
+      }
+    },
+    {
+      "id": "95961a6ff385ea30",
+      "status": "indexed",
+      "chunks": 1,
+      "embedding": {
+        "provider": "ollama",
+        "model": "nomic-embed-text:latest",
+        "mode": "local",
+        "latency_ms": 841
+      }
+    },
+    {
+      "id": "8f6e247606836de4",
+      "status": "indexed",
+      "chunks": 1,
+      "embedding": {
+        "provider": "ollama",
+        "model": "nomic-embed-text:latest",
+        "mode": "local",
+        "latency_ms": 565
+      }
+    },
+    {
+      "id": "ea8e3c08fd05a9b0",
+      "status": "indexed",
+      "chunks": 1,
+      "embedding": {
+        "provider": "ollama",
+        "model": "nomic-embed-text:latest",
+        "mode": "local",
+        "latency_ms": 569
+      }
+    },
+    {
+      "id": "6d57e480bd48e31c",
+      "status": "indexed",
+      "chunks": 1,
+      "embedding": {
+        "provider": "ollama",
+        "model": "nomic-embed-text:latest",
+        "mode": "local",
+        "latency_ms": 532
+      }
+    },
+    {
+      "id": "2b8302cc27e75ef6",
+      "status": "indexed",
+      "chunks": 1,
+      "embedding": {
+        "provider": "ollama",
+        "model": "nomic-embed-text:latest",
+        "mode": "local",
+        "latency_ms": 318
+      }
+    },
+    {
+      "id": "96779f860b498f86",
+      "status": "indexed",
+      "chunks": 1,
+      "embedding": {
+        "provider": "ollama",
+        "model": "nomic-embed-text:latest",
+        "mode": "local",
+        "latency_ms": 223
+      }
+    },
+    {
+      "id": "ccfcfcf8de8fb363",
+      "status": "indexed",
+      "chunks": 1,
+      "embedding": {
+        "provider": "ollama",
+        "model": "nomic-embed-text:latest",
+        "mode": "local",
+        "latency_ms": 141
+      }
+    },
+    {
+      "id": "03da98dd3916f8e6",
+      "status": "indexed",
+      "chunks": 1,
+      "embedding": {
+        "provider": "ollama",
+        "model": "nomic-embed-text:latest",
+        "mode": "local",
+        "latency_ms": 139
+      }
+    },
+    {
+      "id": "4aa81705088dfc22",
+      "status": "indexed",
+      "chunks": 1,
+      "embedding": {
+        "provider": "ollama",
+        "model": "nomic-embed-text:latest",
+        "mode": "local",
+        "latency_ms": 125
+      }
+    },
+    {
+      "id": "0e668d93b91b163a",
+      "status": "indexed",
+      "chunks": 1,
+      "embedding": {
+        "provider": "ollama",
+        "model": "nomic-embed-text:latest",
+        "mode": "local",
+        "latency_ms": 126
+      }
+    },
+    {
+      "id": "6ea2e90ae31ae77d",
+      "status": "indexed",
+      "chunks": 1,
+      "embedding": {
+        "provider": "ollama",
+        "model": "nomic-embed-text:latest",
+        "mode": "local",
+        "latency_ms": 121
+      }
+    },
+    {
+      "id": "af257afe5888e707",
+      "status": "indexed",
+      "chunks": 1,
+      "embedding": {
+        "provider": "ollama",
+        "model": "nomic-embed-text:latest",
+        "mode": "local",
+        "latency_ms": 122
+      }
+    },
+    {
+      "id": "74645e5d93e94451",
+      "status": "indexed",
+      "chunks": 1,
+      "embedding": {
+        "provider": "ollama",
+        "model": "nomic-embed-text:latest",
+        "mode": "local",
+        "latency_ms": 121
+      }
+    }
+  ],
+  "projects": {
+    "Bayview Medical Center Expansion": "eval-bayview-medical-center-expansion",
+    "Redwood Transit Hub": "eval-redwood-transit-hub",
+    "Harborview Student Housing": "eval-harborview-student-housing"
+  }
+}

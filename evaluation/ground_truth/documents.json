@@ -1,0 +1,245 @@
+{
+  "provenance": "Original synthetic documents generated locally; not customer data",
+  "documents": [
+    {
+      "id": "bayview-medical-center-expansion-01",
+      "project": "Bayview Medical Center Expansion",
+      "file": "bayview-medical-center-expansion-01.txt",
+      "topic": "concrete",
+      "revision": "Rev 0",
+      "expected_text": "Structural concrete for the parking structure columns shall have a minimum compressive strength of 4,000 psi at 28 days."
+    },
+    {
+      "id": "redwood-transit-hub-02",
+      "project": "Redwood Transit Hub",
+      "file": "redwood-transit-hub-02.docx",
+      "topic": "concrete-alt",
+      "revision": "Rev 1",
+      "expected_text": "The structural drawing schedule identifies 5,000 psi concrete for parking structure columns at grid C5."
+    },
+    {
+      "id": "harborview-student-housing-03",
+      "project": "Harborview Student Housing",
+      "file": "harborview-student-housing-03.pdf",
+      "topic": "electrical",
+      "revision": "Rev 2",
+      "expected_text": "Emergency generator feeders shall be copper conductors in raceway and tested before energization."
+    },
+    {
+      "id": "bayview-medical-center-expansion-04",
+      "project": "Bayview Medical Center Expansion",
+      "file": "bayview-medical-center-expansion-04.txt",
+      "topic": "material",
+      "revision": "Rev 0",
+      "expected_text": "Exterior curtainwall sealant shall be silicone, color selected by the architect."
+    },
+    {
+      "id": "redwood-transit-hub-05",
+      "project": "Redwood Transit Hub",
+      "file": "redwood-transit-hub-05.docx",
+      "topic": "deadline",
+      "revision": "Rev 1",
+      "expected_text": "Level 2 rough-in must be complete by September 18, 2026."
+    },
+    {
+      "id": "harborview-student-housing-06",
+      "project": "Harborview Student Housing",
+      "file": "harborview-student-housing-06.pdf",
+      "topic": "delivery",
+      "revision": "Rev 2",
+      "expected_text": "Air handling units shall arrive at the site no later than August 4, 2026."
+    },
+    {
+      "id": "bayview-medical-center-expansion-07",
+      "project": "Bayview Medical Center Expansion",
+      "file": "bayview-medical-center-expansion-07.txt",
+      "topic": "warranty",
+      "revision": "Rev 0",
+      "expected_text": "Roofing work carries a twenty-year manufacturer warranty."
+    },
+    {
+      "id": "redwood-transit-hub-08",
+      "project": "Redwood Transit Hub",
+      "file": "redwood-transit-hub-08.docx",
+      "topic": "scope",
+      "revision": "Rev 1",
+      "expected_text": "The electrical subcontractor is responsible for branch circuit installation and labeling."
+    },
+    {
+      "id": "harborview-student-housing-09",
+      "project": "Harborview Student Housing",
+      "file": "harborview-student-housing-09.pdf",
+      "topic": "quantity",
+      "revision": "Rev 2",
+      "expected_text": "Provide 126 linear feet of stainless steel handrail at Stair 3."
+    },
+    {
+      "id": "bayview-medical-center-expansion-10",
+      "project": "Bayview Medical Center Expansion",
+      "file": "bayview-medical-center-expansion-10.txt",
+      "topic": "change",
+      "revision": "Rev 0",
+      "expected_text": "Change Order 02 revises the substantial completion date to November 30, 2026."
+    },
+    {
+      "id": "redwood-transit-hub-11",
+      "project": "Redwood Transit Hub",
+      "file": "redwood-transit-hub-11.docx",
+      "topic": "concrete",
+      "revision": "Rev 1",
+      "expected_text": "Structural concrete for the parking structure columns shall have a minimum compressive strength of 4,000 psi at 28 days."
+    },
+    {
+      "id": "harborview-student-housing-12",
+      "project": "Harborview Student Housing",
+      "file": "harborview-student-housing-12.pdf",
+      "topic": "concrete-alt",
+      "revision": "Rev 2",
+      "expected_text": "The structural drawing schedule identifies 5,000 psi concrete for parking structure columns at grid C5."
+    },
+    {
+      "id": "bayview-medical-center-expansion-13",
+      "project": "Bayview Medical Center Expansion",
+      "file": "bayview-medical-center-expansion-13.txt",
+      "topic": "electrical",
+      "revision": "Rev 0",
+      "expected_text": "Emergency generator feeders shall be copper conductors in raceway and tested before energization."
+    },
+    {
+      "id": "redwood-transit-hub-14",
+      "project": "Redwood Transit Hub",
+      "file": "redwood-transit-hub-14.docx",
+      "topic": "material",
+      "revision": "Rev 1",
+      "expected_text": "Exterior curtainwall sealant shall be silicone, color selected by the architect."
+    },
+    {
+      "id": "harborview-student-housing-15",
+      "project": "Harborview Student Housing",
+      "file": "harborview-student-housing-15.pdf",
+      "topic": "deadline",
+      "revision": "Rev 2",
+      "expected_text": "Level 2 rough-in must be complete by September 18, 2026."
+    },
+    {
+      "id": "bayview-medical-center-expansion-16",
+      "project": "Bayview Medical Center Expansion",
+      "file": "bayview-medical-center-expansion-16.txt",
+      "topic": "delivery",
+      "revision": "Rev 0",
+      "expected_text": "Air handling units shall arrive at the site no later than August 4, 2026."
+    },
+    {
+      "id": "redwood-transit-hub-17",
+      "project": "Redwood Transit Hub",
+      "file": "redwood-transit-hub-17.docx",
+      "topic": "warranty",
+      "revision": "Rev 1",
+      "expected_text": "Roofing work carries a twenty-year manufacturer warranty."
+    },
+    {
+      "id": "harborview-student-housing-18",
+      "project": "Harborview Student Housing",
+      "file": "harborview-student-housing-18.pdf",
+      "topic": "scope",
+      "revision": "Rev 2",
+      "expected_text": "The electrical subcontractor is responsible for branch circuit installation and labeling."
+    },
+    {
+      "id": "bayview-medical-center-expansion-19",
+      "project": "Bayview Medical Center Expansion",
+      "file": "bayview-medical-center-expansion-19.txt",
+      "topic": "quantity",
+      "revision": "Rev 0",
+      "expected_text": "Provide 126 linear feet of stainless steel handrail at Stair 3."
+    },
+    {
+      "id": "redwood-transit-hub-20",
+      "project": "Redwood Transit Hub",
+      "file": "redwood-transit-hub-20.docx",
+      "topic": "change",
+      "revision": "Rev 1",
+      "expected_text": "Change Order 02 revises the substantial completion date to November 30, 2026."
+    },
+    {
+      "id": "harborview-student-housing-21",
+      "project": "Harborview Student Housing",
+      "file": "harborview-student-housing-21.pdf",
+      "topic": "concrete",
+      "revision": "Rev 2",
+      "expected_text": "Structural concrete for the parking structure columns shall have a minimum compressive strength of 4,000 psi at 28 days."
+    },
+    {
+      "id": "bayview-medical-center-expansion-22",
+      "project": "Bayview Medical Center Expansion",
+      "file": "bayview-medical-center-expansion-22.txt",
+      "topic": "concrete-alt",
+      "revision": "Rev 0",
+      "expected_text": "The structural drawing schedule identifies 5,000 psi concrete for parking structure columns at grid C5."
+    },
+    {
+      "id": "redwood-transit-hub-23",
+      "project": "Redwood Transit Hub",
+      "file": "redwood-transit-hub-23.docx",
+      "topic": "electrical",
+      "revision": "Rev 1",
+      "expected_text": "Emergency generator feeders shall be copper conductors in raceway and tested before energization."
+    },
+    {
+      "id": "harborview-student-housing-24",
+      "project": "Harborview Student Housing",
+      "file": "harborview-student-housing-24.pdf",
+      "topic": "material",
+      "revision": "Rev 2",
+      "expected_text": "Exterior curtainwall sealant shall be silicone, color selected by the architect."
+    },
+    {
+      "id": "bayview-medical-center-expansion-25",
+      "project": "Bayview Medical Center Expansion",
+      "file": "bayview-medical-center-expansion-25.txt",
+      "topic": "deadline",
+      "revision": "Rev 0",
+      "expected_text": "Level 2 rough-in must be complete by September 18, 2026."
+    },
+    {
+      "id": "redwood-transit-hub-26",
+      "project": "Redwood Transit Hub",
+      "file": "redwood-transit-hub-26.docx",
+      "topic": "delivery",
+      "revision": "Rev 1",
+      "expected_text": "Air handling units shall arrive at the site no later than August 4, 2026."
+    },
+    {
+      "id": "harborview-student-housing-27",
+      "project": "Harborview Student Housing",
+      "file": "harborview-student-housing-27.pdf",
+      "topic": "warranty",
+      "revision": "Rev 2",
+      "expected_text": "Roofing work carries a twenty-year manufacturer warranty."
+    },
+    {
+      "id": "bayview-medical-center-expansion-28",
+      "project": "Bayview Medical Center Expansion",
+      "file": "bayview-medical-center-expansion-28.txt",
+      "topic": "scope",
+      "revision": "Rev 0",
+      "expected_text": "The electrical subcontractor is responsible for branch circuit installation and labeling."
+    },
+    {
+      "id": "redwood-transit-hub-29",
+      "project": "Redwood Transit Hub",
+      "file": "redwood-transit-hub-29.docx",
+      "topic": "quantity",
+      "revision": "Rev 1",
+      "expected_text": "Provide 126 linear feet of stainless steel handrail at Stair 3."
+    },
+    {
+      "id": "harborview-student-housing-30",
+      "project": "Harborview Student Housing",
+      "file": "harborview-student-housing-30.pdf",
+      "topic": "change",
+      "revision": "Rev 2",
+      "expected_text": "Change Order 02 revises the substantial completion date to November 30, 2026."
+    }
+  ]
+}

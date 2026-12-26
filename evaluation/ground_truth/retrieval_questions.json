@@ -1,0 +1,758 @@
+{
+  "development": [
+    {
+      "question": "What is the requirement for concrete in Bayview Medical Center Expansion?",
+      "project": "Bayview Medical Center Expansion",
+      "expected_document": "bayview-medical-center-expansion-01.txt",
+      "expected_phrase": "Structural concrete for the parking structure"
+    },
+    {
+      "question": "What is the requirement for concrete-alt in Redwood Transit Hub?",
+      "project": "Redwood Transit Hub",
+      "expected_document": "redwood-transit-hub-02.docx",
+      "expected_phrase": "The structural drawing schedule identifies 5,"
+    },
+    {
+      "question": "What is the requirement for electrical in Harborview Student Housing?",
+      "project": "Harborview Student Housing",
+      "expected_document": "harborview-student-housing-03.pdf",
+      "expected_phrase": "Emergency generator feeders shall be copper c"
+    },
+    {
+      "question": "What is the requirement for material in Bayview Medical Center Expansion?",
+      "project": "Bayview Medical Center Expansion",
+      "expected_document": "bayview-medical-center-expansion-04.txt",
+      "expected_phrase": "Exterior curtainwall sealant shall be silicon"
+    },
+    {
+      "question": "What is the requirement for deadline in Redwood Transit Hub?",
+      "project": "Redwood Transit Hub",
+      "expected_document": "redwood-transit-hub-05.docx",
+      "expected_phrase": "Level 2 rough-in must be complete by Septembe"
+    },
+    {
+      "question": "What is the requirement for delivery in Harborview Student Housing?",
+      "project": "Harborview Student Housing",
+      "expected_document": "harborview-student-housing-06.pdf",
+      "expected_phrase": "Air handling units shall arrive at the site n"
+    },
+    {
+      "question": "What is the requirement for warranty in Bayview Medical Center Expansion?",
+      "project": "Bayview Medical Center Expansion",
+      "expected_document": "bayview-medical-center-expansion-07.txt",
+      "expected_phrase": "Roofing work carries a twenty-year manufactur"
+    },
+    {
+      "question": "What is the requirement for scope in Redwood Transit Hub?",
+      "project": "Redwood Transit Hub",
+      "expected_document": "redwood-transit-hub-08.docx",
+      "expected_phrase": "The electrical subcontractor is responsible f"
+    },
+    {
+      "question": "What is the requirement for quantity in Harborview Student Housing?",
+      "project": "Harborview Student Housing",
+      "expected_document": "harborview-student-housing-09.pdf",
+      "expected_phrase": "Provide 126 linear feet of stainless steel ha"
+    },
+    {
+      "question": "What is the requirement for change in Bayview Medical Center Expansion?",
+      "project": "Bayview Medical Center Expansion",
+      "expected_document": "bayview-medical-center-expansion-10.txt",
+      "expected_phrase": "Change Order 02 revises the substantial compl"
+    },
+    {
+      "question": "What is the requirement for concrete in Redwood Transit Hub?",
+      "project": "Redwood Transit Hub",
+      "expected_document": "redwood-transit-hub-11.docx",
+      "expected_phrase": "Structural concrete for the parking structure"
+    },
+    {
+      "question": "What is the requirement for concrete-alt in Harborview Student Housing?",
+      "project": "Harborview Student Housing",
+      "expected_document": "harborview-student-housing-12.pdf",
+      "expected_phrase": "The structural drawing schedule identifies 5,"
+    },
+    {
+      "question": "What is the requirement for electrical in Bayview Medical Center Expansion?",
+      "project": "Bayview Medical Center Expansion",
+      "expected_document": "bayview-medical-center-expansion-13.txt",
+      "expected_phrase": "Emergency generator feeders shall be copper c"
+    },
+    {
+      "question": "What is the requirement for material in Redwood Transit Hub?",
+      "project": "Redwood Transit Hub",
+      "expected_document": "redwood-transit-hub-14.docx",
+      "expected_phrase": "Exterior curtainwall sealant shall be silicon"
+    },
+    {
+      "question": "What is the requirement for deadline in Harborview Student Housing?",
+      "project": "Harborview Student Housing",
+      "expected_document": "harborview-student-housing-15.pdf",
+      "expected_phrase": "Level 2 rough-in must be complete by Septembe"
+    },
+    {
+      "question": "What is the requirement for delivery in Bayview Medical Center Expansion?",
+      "project": "Bayview Medical Center Expansion",
+      "expected_document": "bayview-medical-center-expansion-16.txt",
+      "expected_phrase": "Air handling units shall arrive at the site n"
+    },
+    {
+      "question": "What is the requirement for warranty in Redwood Transit Hub?",
+      "project": "Redwood Transit Hub",
+      "expected_document": "redwood-transit-hub-17.docx",
+      "expected_phrase": "Roofing work carries a twenty-year manufactur"
+    },
+    {
+      "question": "What is the requirement for scope in Harborview Student Housing?",
+      "project": "Harborview Student Housing",
+      "expected_document": "harborview-student-housing-18.pdf",
+      "expected_phrase": "The electrical subcontractor is responsible f"
+    },
+    {
+      "question": "What is the requirement for quantity in Bayview Medical Center Expansion?",
+      "project": "Bayview Medical Center Expansion",
+      "expected_document": "bayview-medical-center-expansion-19.txt",
+      "expected_phrase": "Provide 126 linear feet of stainless steel ha"
+    },
+    {
+      "question": "What is the requirement for change in Redwood Transit Hub?",
+      "project": "Redwood Transit Hub",
+      "expected_document": "redwood-transit-hub-20.docx",
+      "expected_phrase": "Change Order 02 revises the substantial compl"
+    },
+    {
+      "question": "What is the requirement for concrete in Harborview Student Housing?",
+      "project": "Harborview Student Housing",
+      "expected_document": "harborview-student-housing-21.pdf",
+      "expected_phrase": "Structural concrete for the parking structure"
+    },
+    {
+      "question": "What is the requirement for concrete-alt in Bayview Medical Center Expansion?",
+      "project": "Bayview Medical Center Expansion",
+      "expected_document": "bayview-medical-center-expansion-22.txt",
+      "expected_phrase": "The structural drawing schedule identifies 5,"
+    },
+    {
+      "question": "What is the requirement for electrical in Redwood Transit Hub?",
+      "project": "Redwood Transit Hub",
+      "expected_document": "redwood-transit-hub-23.docx",
+      "expected_phrase": "Emergency generator feeders shall be copper c"
+    },
+    {
+      "question": "What is the requirement for material in Harborview Student Housing?",
+      "project": "Harborview Student Housing",
+      "expected_document": "harborview-student-housing-24.pdf",
+      "expected_phrase": "Exterior curtainwall sealant shall be silicon"
+    },
+    {
+      "question": "What is the requirement for deadline in Bayview Medical Center Expansion?",
+      "project": "Bayview Medical Center Expansion",
+      "expected_document": "bayview-medical-center-expansion-25.txt",
+      "expected_phrase": "Level 2 rough-in must be complete by Septembe"
+    },
+    {
+      "question": "What is the requirement for delivery in Redwood Transit Hub?",
+      "project": "Redwood Transit Hub",
+      "expected_document": "redwood-transit-hub-26.docx",
+      "expected_phrase": "Air handling units shall arrive at the site n"
+    },
+    {
+      "question": "What is the requirement for warranty in Harborview Student Housing?",
+      "project": "Harborview Student Housing",
+      "expected_document": "harborview-student-housing-27.pdf",
+      "expected_phrase": "Roofing work carries a twenty-year manufactur"
+    },
+    {
+      "question": "What is the requirement for scope in Bayview Medical Center Expansion?",
+      "project": "Bayview Medical Center Expansion",
+      "expected_document": "bayview-medical-center-expansion-28.txt",
+      "expected_phrase": "The electrical subcontractor is responsible f"
+    },
+    {
+      "question": "What is the requirement for quantity in Redwood Transit Hub?",
+      "project": "Redwood Transit Hub",
+      "expected_document": "redwood-transit-hub-29.docx",
+      "expected_phrase": "Provide 126 linear feet of stainless steel ha"
+    },
+    {
+      "question": "What is the requirement for change in Harborview Student Housing?",
+      "project": "Harborview Student Housing",
+      "expected_document": "harborview-student-housing-30.pdf",
+      "expected_phrase": "Change Order 02 revises the substantial compl"
+    },
+    {
+      "question": "Which clause states concrete in Bayview Medical Center Expansion?",
+      "project": "Bayview Medical Center Expansion",
+      "expected_document": "bayview-medical-center-expansion-01.txt",
+      "expected_phrase": "Structural concrete for the parking structure"
+    },
+    {
+      "question": "Find the source passage for concrete-alt in Redwood Transit Hub?",
+      "project": "Redwood Transit Hub",
+      "expected_document": "redwood-transit-hub-02.docx",
+      "expected_phrase": "The structural drawing schedule identifies 5,"
+    },
+    {
+      "question": "What does the latest indexed document say about electrical in Harborview Student Housing?",
+      "project": "Harborview Student Housing",
+      "expected_document": "harborview-student-housing-03.pdf",
+      "expected_phrase": "Emergency generator feeders shall be copper c"
+    },
+    {
+      "question": "Identify the requirement covering material in Bayview Medical Center Expansion?",
+      "project": "Bayview Medical Center Expansion",
+      "expected_document": "bayview-medical-center-expansion-04.txt",
+      "expected_phrase": "Exterior curtainwall sealant shall be silicon"
+    },
+    {
+      "question": "Which clause states deadline in Redwood Transit Hub?",
+      "project": "Redwood Transit Hub",
+      "expected_document": "redwood-transit-hub-05.docx",
+      "expected_phrase": "Level 2 rough-in must be complete by Septembe"
+    },
+    {
+      "question": "Find the source passage for delivery in Harborview Student Housing?",
+      "project": "Harborview Student Housing",
+      "expected_document": "harborview-student-housing-06.pdf",
+      "expected_phrase": "Air handling units shall arrive at the site n"
+    },
+    {
+      "question": "What does the latest indexed document say about warranty in Bayview Medical Center Expansion?",
+      "project": "Bayview Medical Center Expansion",
+      "expected_document": "bayview-medical-center-expansion-07.txt",
+      "expected_phrase": "Roofing work carries a twenty-year manufactur"
+    },
+    {
+      "question": "Identify the requirement covering scope in Redwood Transit Hub?",
+      "project": "Redwood Transit Hub",
+      "expected_document": "redwood-transit-hub-08.docx",
+      "expected_phrase": "The electrical subcontractor is responsible f"
+    },
+    {
+      "question": "Which clause states quantity in Harborview Student Housing?",
+      "project": "Harborview Student Housing",
+      "expected_document": "harborview-student-housing-09.pdf",
+      "expected_phrase": "Provide 126 linear feet of stainless steel ha"
+    },
+    {
+      "question": "Find the source passage for change in Bayview Medical Center Expansion?",
+      "project": "Bayview Medical Center Expansion",
+      "expected_document": "bayview-medical-center-expansion-10.txt",
+      "expected_phrase": "Change Order 02 revises the substantial compl"
+    },
+    {
+      "question": "What does the latest indexed document say about concrete in Redwood Transit Hub?",
+      "project": "Redwood Transit Hub",
+      "expected_document": "redwood-transit-hub-11.docx",
+      "expected_phrase": "Structural concrete for the parking structure"
+    },
+    {
+      "question": "Identify the requirement covering concrete-alt in Harborview Student Housing?",
+      "project": "Harborview Student Housing",
+      "expected_document": "harborview-student-housing-12.pdf",
+      "expected_phrase": "The structural drawing schedule identifies 5,"
+    },
+    {
+      "question": "Which clause states electrical in Bayview Medical Center Expansion?",
+      "project": "Bayview Medical Center Expansion",
+      "expected_document": "bayview-medical-center-expansion-13.txt",
+      "expected_phrase": "Emergency generator feeders shall be copper c"
+    },
+    {
+      "question": "Find the source passage for material in Redwood Transit Hub?",
+      "project": "Redwood Transit Hub",
+      "expected_document": "redwood-transit-hub-14.docx",
+      "expected_phrase": "Exterior curtainwall sealant shall be silicon"
+    },
+    {
+      "question": "What does the latest indexed document say about deadline in Harborview Student Housing?",
+      "project": "Harborview Student Housing",
+      "expected_document": "harborview-student-housing-15.pdf",
+      "expected_phrase": "Level 2 rough-in must be complete by Septembe"
+    },
+    {
+      "question": "Identify the requirement covering delivery in Bayview Medical Center Expansion?",
+      "project": "Bayview Medical Center Expansion",
+      "expected_document": "bayview-medical-center-expansion-16.txt",
+      "expected_phrase": "Air handling units shall arrive at the site n"
+    },
+    {
+      "question": "Which clause states warranty in Redwood Transit Hub?",
+      "project": "Redwood Transit Hub",
+      "expected_document": "redwood-transit-hub-17.docx",
+      "expected_phrase": "Roofing work carries a twenty-year manufactur"
+    },
+    {
+      "question": "Find the source passage for scope in Harborview Student Housing?",
+      "project": "Harborview Student Housing",
+      "expected_document": "harborview-student-housing-18.pdf",
+      "expected_phrase": "The electrical subcontractor is responsible f"
+    },
+    {
+      "question": "What does the latest indexed document say about quantity in Bayview Medical Center Expansion?",
+      "project": "Bayview Medical Center Expansion",
+      "expected_document": "bayview-medical-center-expansion-19.txt",
+      "expected_phrase": "Provide 126 linear feet of stainless steel ha"
+    },
+    {
+      "question": "Identify the requirement covering change in Redwood Transit Hub?",
+      "project": "Redwood Transit Hub",
+      "expected_document": "redwood-transit-hub-20.docx",
+      "expected_phrase": "Change Order 02 revises the substantial compl"
+    },
+    {
+      "question": "Which clause states concrete in Harborview Student Housing?",
+      "project": "Harborview Student Housing",
+      "expected_document": "harborview-student-housing-21.pdf",
+      "expected_phrase": "Structural concrete for the parking structure"
+    },
+    {
+      "question": "Find the source passage for concrete-alt in Bayview Medical Center Expansion?",
+      "project": "Bayview Medical Center Expansion",
+      "expected_document": "bayview-medical-center-expansion-22.txt",
+      "expected_phrase": "The structural drawing schedule identifies 5,"
+    },
+    {
+      "question": "What does the latest indexed document say about electrical in Redwood Transit Hub?",
+      "project": "Redwood Transit Hub",
+      "expected_document": "redwood-transit-hub-23.docx",
+      "expected_phrase": "Emergency generator feeders shall be copper c"
+    },
+    {
+      "question": "Identify the requirement covering material in Harborview Student Housing?",
+      "project": "Harborview Student Housing",
+      "expected_document": "harborview-student-housing-24.pdf",
+      "expected_phrase": "Exterior curtainwall sealant shall be silicon"
+    },
+    {
+      "question": "Which clause states deadline in Bayview Medical Center Expansion?",
+      "project": "Bayview Medical Center Expansion",
+      "expected_document": "bayview-medical-center-expansion-25.txt",
+      "expected_phrase": "Level 2 rough-in must be complete by Septembe"
+    },
+    {
+      "question": "Find the source passage for delivery in Redwood Transit Hub?",
+      "project": "Redwood Transit Hub",
+      "expected_document": "redwood-transit-hub-26.docx",
+      "expected_phrase": "Air handling units shall arrive at the site n"
+    },
+    {
+      "question": "What does the latest indexed document say about warranty in Harborview Student Housing?",
+      "project": "Harborview Student Housing",
+      "expected_document": "harborview-student-housing-27.pdf",
+      "expected_phrase": "Roofing work carries a twenty-year manufactur"
+    },
+    {
+      "question": "Identify the requirement covering scope in Bayview Medical Center Expansion?",
+      "project": "Bayview Medical Center Expansion",
+      "expected_document": "bayview-medical-center-expansion-28.txt",
+      "expected_phrase": "The electrical subcontractor is responsible f"
+    },
+    {
+      "question": "Which clause states quantity in Redwood Transit Hub?",
+      "project": "Redwood Transit Hub",
+      "expected_document": "redwood-transit-hub-29.docx",
+      "expected_phrase": "Provide 126 linear feet of stainless steel ha"
+    },
+    {
+      "question": "Find the source passage for change in Harborview Student Housing?",
+      "project": "Harborview Student Housing",
+      "expected_document": "harborview-student-housing-30.pdf",
+      "expected_phrase": "Change Order 02 revises the substantial compl"
+    },
+    {
+      "question": "What does the latest indexed document say about concrete in Bayview Medical Center Expansion?",
+      "project": "Bayview Medical Center Expansion",
+      "expected_document": "bayview-medical-center-expansion-01.txt",
+      "expected_phrase": "Structural concrete for the parking structure"
+    },
+    {
+      "question": "Identify the requirement covering concrete-alt in Redwood Transit Hub?",
+      "project": "Redwood Transit Hub",
+      "expected_document": "redwood-transit-hub-02.docx",
+      "expected_phrase": "The structural drawing schedule identifies 5,"
+    },
+    {
+      "question": "Which clause states electrical in Harborview Student Housing?",
+      "project": "Harborview Student Housing",
+      "expected_document": "harborview-student-housing-03.pdf",
+      "expected_phrase": "Emergency generator feeders shall be copper c"
+    },
+    {
+      "question": "Find the source passage for material in Bayview Medical Center Expansion?",
+      "project": "Bayview Medical Center Expansion",
+      "expected_document": "bayview-medical-center-expansion-04.txt",
+      "expected_phrase": "Exterior curtainwall sealant shall be silicon"
+    },
+    {
+      "question": "What does the latest indexed document say about deadline in Redwood Transit Hub?",
+      "project": "Redwood Transit Hub",
+      "expected_document": "redwood-transit-hub-05.docx",
+      "expected_phrase": "Level 2 rough-in must be complete by Septembe"
+    },
+    {
+      "question": "Identify the requirement covering delivery in Harborview Student Housing?",
+      "project": "Harborview Student Housing",
+      "expected_document": "harborview-student-housing-06.pdf",
+      "expected_phrase": "Air handling units shall arrive at the site n"
+    },
+    {
+      "question": "Which clause states warranty in Bayview Medical Center Expansion?",
+      "project": "Bayview Medical Center Expansion",
+      "expected_document": "bayview-medical-center-expansion-07.txt",
+      "expected_phrase": "Roofing work carries a twenty-year manufactur"
+    },
+    {
+      "question": "Find the source passage for scope in Redwood Transit Hub?",
+      "project": "Redwood Transit Hub",
+      "expected_document": "redwood-transit-hub-08.docx",
+      "expected_phrase": "The electrical subcontractor is responsible f"
+    },
+    {
+      "question": "What does the latest indexed document say about quantity in Harborview Student Housing?",
+      "project": "Harborview Student Housing",
+      "expected_document": "harborview-student-housing-09.pdf",
+      "expected_phrase": "Provide 126 linear feet of stainless steel ha"
+    },
+    {
+      "question": "Identify the requirement covering change in Bayview Medical Center Expansion?",
+      "project": "Bayview Medical Center Expansion",
+      "expected_document": "bayview-medical-center-expansion-10.txt",
+      "expected_phrase": "Change Order 02 revises the substantial compl"
+    },
+    {
+      "question": "Which clause states concrete in Redwood Transit Hub?",
+      "project": "Redwood Transit Hub",
+      "expected_document": "redwood-transit-hub-11.docx",
+      "expected_phrase": "Structural concrete for the parking structure"
+    },
+    {
+      "question": "Find the source passage for concrete-alt in Harborview Student Housing?",
+      "project": "Harborview Student Housing",
+      "expected_document": "harborview-student-housing-12.pdf",
+      "expected_phrase": "The structural drawing schedule identifies 5,"
+    },
+    {
+      "question": "What does the latest indexed document say about electrical in Bayview Medical Center Expansion?",
+      "project": "Bayview Medical Center Expansion",
+      "expected_document": "bayview-medical-center-expansion-13.txt",
+      "expected_phrase": "Emergency generator feeders shall be copper c"
+    },
+    {
+      "question": "Identify the requirement covering material in Redwood Transit Hub?",
+      "project": "Redwood Transit Hub",
+      "expected_document": "redwood-transit-hub-14.docx",
+      "expected_phrase": "Exterior curtainwall sealant shall be silicon"
+    },
+    {
+      "question": "Which clause states deadline in Harborview Student Housing?",
+      "project": "Harborview Student Housing",
+      "expected_document": "harborview-student-housing-15.pdf",
+      "expected_phrase": "Level 2 rough-in must be complete by Septembe"
+    }
+  ],
+  "held_out": [
+    {
+      "question": "Find the source passage for delivery in Bayview Medical Center Expansion?",
+      "project": "Bayview Medical Center Expansion",
+      "expected_document": "bayview-medical-center-expansion-16.txt",
+      "expected_phrase": "Air handling units shall arrive at the site n"
+    },
+    {
+      "question": "What does the latest indexed document say about warranty in Redwood Transit Hub?",
+      "project": "Redwood Transit Hub",
+      "expected_document": "redwood-transit-hub-17.docx",
+      "expected_phrase": "Roofing work carries a twenty-year manufactur"
+    },
+    {
+      "question": "Identify the requirement covering scope in Harborview Student Housing?",
+      "project": "Harborview Student Housing",
+      "expected_document": "harborview-student-housing-18.pdf",
+      "expected_phrase": "The electrical subcontractor is responsible f"
+    },
+    {
+      "question": "Which clause states quantity in Bayview Medical Center Expansion?",
+      "project": "Bayview Medical Center Expansion",
+      "expected_document": "bayview-medical-center-expansion-19.txt",
+      "expected_phrase": "Provide 126 linear feet of stainless steel ha"
+    },
+    {
+      "question": "Find the source passage for change in Redwood Transit Hub?",
+      "project": "Redwood Transit Hub",
+      "expected_document": "redwood-transit-hub-20.docx",
+      "expected_phrase": "Change Order 02 revises the substantial compl"
+    },
+    {
+      "question": "What does the latest indexed document say about concrete in Harborview Student Housing?",
+      "project": "Harborview Student Housing",
+      "expected_document": "harborview-student-housing-21.pdf",
+      "expected_phrase": "Structural concrete for the parking structure"
+    },
+    {
+      "question": "Identify the requirement covering concrete-alt in Bayview Medical Center Expansion?",
+      "project": "Bayview Medical Center Expansion",
+      "expected_document": "bayview-medical-center-expansion-22.txt",
+      "expected_phrase": "The structural drawing schedule identifies 5,"
+    },
+    {
+      "question": "Which clause states electrical in Redwood Transit Hub?",
+      "project": "Redwood Transit Hub",
+      "expected_document": "redwood-transit-hub-23.docx",
+      "expected_phrase": "Emergency generator feeders shall be copper c"
+    },
+    {
+      "question": "Find the source passage for material in Harborview Student Housing?",
+      "project": "Harborview Student Housing",
+      "expected_document": "harborview-student-housing-24.pdf",
+      "expected_phrase": "Exterior curtainwall sealant shall be silicon"
+    },
+    {
+      "question": "What does the latest indexed document say about deadline in Bayview Medical Center Expansion?",
+      "project": "Bayview Medical Center Expansion",
+      "expected_document": "bayview-medical-center-expansion-25.txt",
+      "expected_phrase": "Level 2 rough-in must be complete by Septembe"
+    },
+    {
+      "question": "Identify the requirement covering delivery in Redwood Transit Hub?",
+      "project": "Redwood Transit Hub",
+      "expected_document": "redwood-transit-hub-26.docx",
+      "expected_phrase": "Air handling units shall arrive at the site n"
+    },
+    {
+      "question": "Which clause states warranty in Harborview Student Housing?",
+      "project": "Harborview Student Housing",
+      "expected_document": "harborview-student-housing-27.pdf",
+      "expected_phrase": "Roofing work carries a twenty-year manufactur"
+    },
+    {
+      "question": "Find the source passage for scope in Bayview Medical Center Expansion?",
+      "project": "Bayview Medical Center Expansion",
+      "expected_document": "bayview-medical-center-expansion-28.txt",
+      "expected_phrase": "The electrical subcontractor is responsible f"
+    },
+    {
+      "question": "What does the latest indexed document say about quantity in Redwood Transit Hub?",
+      "project": "Redwood Transit Hub",
+      "expected_document": "redwood-transit-hub-29.docx",
+      "expected_phrase": "Provide 126 linear feet of stainless steel ha"
+    },
+    {
+      "question": "Identify the requirement covering change in Harborview Student Housing?",
+      "project": "Harborview Student Housing",
+      "expected_document": "harborview-student-housing-30.pdf",
+      "expected_phrase": "Change Order 02 revises the substantial compl"
+    },
+    {
+      "question": "Which clause states concrete in Bayview Medical Center Expansion?",
+      "project": "Bayview Medical Center Expansion",
+      "expected_document": "bayview-medical-center-expansion-01.txt",
+      "expected_phrase": "Structural concrete for the parking structure"
+    },
+    {
+      "question": "Find the source passage for concrete-alt in Redwood Transit Hub?",
+      "project": "Redwood Transit Hub",
+      "expected_document": "redwood-transit-hub-02.docx",
+      "expected_phrase": "The structural drawing schedule identifies 5,"
+    },
+    {
+      "question": "What does the latest indexed document say about electrical in Harborview Student Housing?",
+      "project": "Harborview Student Housing",
+      "expected_document": "harborview-student-housing-03.pdf",
+      "expected_phrase": "Emergency generator feeders shall be copper c"
+    },
+    {
+      "question": "Identify the requirement covering material in Bayview Medical Center Expansion?",
+      "project": "Bayview Medical Center Expansion",
+      "expected_document": "bayview-medical-center-expansion-04.txt",
+      "expected_phrase": "Exterior curtainwall sealant shall be silicon"
+    },
+    {
+      "question": "Which clause states deadline in Redwood Transit Hub?",
+      "project": "Redwood Transit Hub",
+      "expected_document": "redwood-transit-hub-05.docx",
+      "expected_phrase": "Level 2 rough-in must be complete by Septembe"
+    },
+    {
+      "question": "Find the source passage for delivery in Harborview Student Housing?",
+      "project": "Harborview Student Housing",
+      "expected_document": "harborview-student-housing-06.pdf",
+      "expected_phrase": "Air handling units shall arrive at the site n"
+    },
+    {
+      "question": "What does the latest indexed document say about warranty in Bayview Medical Center Expansion?",
+      "project": "Bayview Medical Center Expansion",
+      "expected_document": "bayview-medical-center-expansion-07.txt",
+      "expected_phrase": "Roofing work carries a twenty-year manufactur"
+    },
+    {
+      "question": "Identify the requirement covering scope in Redwood Transit Hub?",
+      "project": "Redwood Transit Hub",
+      "expected_document": "redwood-transit-hub-08.docx",
+      "expected_phrase": "The electrical subcontractor is responsible f"
+    },
+    {
+      "question": "Which clause states quantity in Harborview Student Housing?",
+      "project": "Harborview Student Housing",
+      "expected_document": "harborview-student-housing-09.pdf",
+      "expected_phrase": "Provide 126 linear feet of stainless steel ha"
+    },
+    {
+      "question": "Find the source passage for change in Bayview Medical Center Expansion?",
+      "project": "Bayview Medical Center Expansion",
+      "expected_document": "bayview-medical-center-expansion-10.txt",
+      "expected_phrase": "Change Order 02 revises the substantial compl"
+    }
+  ],
+  "unanswerable": [
+    {
+      "question": "What is the asbestos abatement budget for Bayview Medical Center Expansion?",
+      "project": "Bayview Medical Center Expansion",
+      "expected_documents": []
+    },
+    {
+      "question": "What is the asbestos abatement budget for Bayview Medical Center Expansion?",
+      "project": "Bayview Medical Center Expansion",
+      "expected_documents": []
+    },
+    {
+      "question": "What is the asbestos abatement budget for Bayview Medical Center Expansion?",
+      "project": "Bayview Medical Center Expansion",
+      "expected_documents": []
+    },
+    {
+      "question": "What is the asbestos abatement budget for Bayview Medical Center Expansion?",
+      "project": "Bayview Medical Center Expansion",
+      "expected_documents": []
+    },
+    {
+      "question": "What is the asbestos abatement budget for Bayview Medical Center Expansion?",
+      "project": "Bayview Medical Center Expansion",
+      "expected_documents": []
+    },
+    {
+      "question": "What is the asbestos abatement budget for Bayview Medical Center Expansion?",
+      "project": "Bayview Medical Center Expansion",
+      "expected_documents": []
+    },
+    {
+      "question": "What is the asbestos abatement budget for Bayview Medical Center Expansion?",
+      "project": "Bayview Medical Center Expansion",
+      "expected_documents": []
+    },
+    {
+      "question": "What is the asbestos abatement budget for Bayview Medical Center Expansion?",
+      "project": "Bayview Medical Center Expansion",
+      "expected_documents": []
+    },
+    {
+      "question": "What is the asbestos abatement budget for Bayview Medical Center Expansion?",
+      "project": "Bayview Medical Center Expansion",
+      "expected_documents": []
+    },
+    {
+      "question": "What is the asbestos abatement budget for Bayview Medical Center Expansion?",
+      "project": "Bayview Medical Center Expansion",
+      "expected_documents": []
+    },
+    {
+      "question": "What is the asbestos abatement budget for Redwood Transit Hub?",
+      "project": "Redwood Transit Hub",
+      "expected_documents": []
+    },
+    {
+      "question": "What is the asbestos abatement budget for Redwood Transit Hub?",
+      "project": "Redwood Transit Hub",
+      "expected_documents": []
+    },
+    {
+      "question": "What is the asbestos abatement budget for Redwood Transit Hub?",
+      "project": "Redwood Transit Hub",
+      "expected_documents": []
+    },
+    {
+      "question": "What is the asbestos abatement budget for Redwood Transit Hub?",
+      "project": "Redwood Transit Hub",
+      "expected_documents": []
+    },
+    {
+      "question": "What is the asbestos abatement budget for Redwood Transit Hub?",
+      "project": "Redwood Transit Hub",
+      "expected_documents": []
+    },
+    {
+      "question": "What is the asbestos abatement budget for Redwood Transit Hub?",
+      "project": "Redwood Transit Hub",
+      "expected_documents": []
+    },
+    {
+      "question": "What is the asbestos abatement budget for Redwood Transit Hub?",
+      "project": "Redwood Transit Hub",
+      "expected_documents": []
+    },
+    {
+      "question": "What is the asbestos abatement budget for Redwood Transit Hub?",
+      "project": "Redwood Transit Hub",
+      "expected_documents": []
+    },
+    {
+      "question": "What is the asbestos abatement budget for Redwood Transit Hub?",
+      "project": "Redwood Transit Hub",
+      "expected_documents": []
+    },
+    {
+      "question": "What is the asbestos abatement budget for Redwood Transit Hub?",
+      "project": "Redwood Transit Hub",
+      "expected_documents": []
+    },
+    {
+      "question": "What is the asbestos abatement budget for Harborview Student Housing?",
+      "project": "Harborview Student Housing",
+      "expected_documents": []
+    },
+    {
+      "question": "What is the asbestos abatement budget for Harborview Student Housing?",
+      "project": "Harborview Student Housing",
+      "expected_documents": []
+    },
+    {
+      "question": "What is the asbestos abatement budget for Harborview Student Housing?",
+      "project": "Harborview Student Housing",
+      "expected_documents": []
+    },
+    {
+      "question": "What is the asbestos abatement budget for Harborview Student Housing?",
+      "project": "Harborview Student Housing",
+      "expected_documents": []
+    },
+    {
+      "question": "What is the asbestos abatement budget for Harborview Student Housing?",
+      "project": "Harborview Student Housing",
+      "expected_documents": []
+    },
+    {
+      "question": "What is the asbestos abatement budget for Harborview Student Housing?",
+      "project": "Harborview Student Housing",
+      "expected_documents": []
+    },
+    {
+      "question": "What is the asbestos abatement budget for Harborview Student Housing?",
+      "project": "Harborview Student Housing",
+      "expected_documents": []
+    },
+    {
+      "question": "What is the asbestos abatement budget for Harborview Student Housing?",
+      "project": "Harborview Student Housing",
+      "expected_documents": []
+    },
+    {
+      "question": "What is the asbestos abatement budget for Harborview Student Housing?",
+      "project": "Harborview Student Housing",
+      "expected_documents": []
+    },
+    {
+      "question": "What is the asbestos abatement budget for Harborview Student Housing?",
+      "project": "Harborview Student Housing",
+      "expected_documents": []
+    }
+  ]
+}

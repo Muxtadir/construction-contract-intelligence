@@ -1,0 +1,17 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+backend/.venv/
+backend/data/
+*.sqlite3
+frontend/node_modules/
+frontend/dist/
+evaluation/results/*.json
+CONSTRUCTION_RESUME_EVIDENCE.zip
+*.log
+.render/

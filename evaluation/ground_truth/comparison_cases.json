@@ -1,0 +1,702 @@
+[
+  {
+    "id": "C-001",
+    "left": "bayview-medical-center-expansion-01.txt",
+    "right": "bayview-medical-center-expansion-22.txt",
+    "same_scope": true,
+    "conflict": true
+  },
+  {
+    "id": "C-002",
+    "left": "redwood-transit-hub-11.docx",
+    "right": "redwood-transit-hub-02.docx",
+    "same_scope": true,
+    "conflict": true
+  },
+  {
+    "id": "C-003",
+    "left": "harborview-student-housing-21.pdf",
+    "right": "harborview-student-housing-12.pdf",
+    "same_scope": true,
+    "conflict": true
+  },
+  {
+    "id": "C-004",
+    "left": "bayview-medical-center-expansion-04.txt",
+    "right": "redwood-transit-hub-05.docx",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-005",
+    "left": "redwood-transit-hub-05.docx",
+    "right": "harborview-student-housing-06.pdf",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-006",
+    "left": "harborview-student-housing-06.pdf",
+    "right": "bayview-medical-center-expansion-07.txt",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-007",
+    "left": "bayview-medical-center-expansion-07.txt",
+    "right": "redwood-transit-hub-08.docx",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-008",
+    "left": "redwood-transit-hub-08.docx",
+    "right": "harborview-student-housing-09.pdf",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-009",
+    "left": "harborview-student-housing-09.pdf",
+    "right": "bayview-medical-center-expansion-10.txt",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-010",
+    "left": "bayview-medical-center-expansion-10.txt",
+    "right": "redwood-transit-hub-11.docx",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-011",
+    "left": "redwood-transit-hub-11.docx",
+    "right": "harborview-student-housing-12.pdf",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-012",
+    "left": "harborview-student-housing-12.pdf",
+    "right": "bayview-medical-center-expansion-13.txt",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-013",
+    "left": "bayview-medical-center-expansion-13.txt",
+    "right": "redwood-transit-hub-14.docx",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-014",
+    "left": "redwood-transit-hub-14.docx",
+    "right": "harborview-student-housing-15.pdf",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-015",
+    "left": "harborview-student-housing-15.pdf",
+    "right": "bayview-medical-center-expansion-16.txt",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-016",
+    "left": "bayview-medical-center-expansion-16.txt",
+    "right": "redwood-transit-hub-17.docx",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-017",
+    "left": "redwood-transit-hub-17.docx",
+    "right": "harborview-student-housing-18.pdf",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-018",
+    "left": "harborview-student-housing-18.pdf",
+    "right": "bayview-medical-center-expansion-19.txt",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-019",
+    "left": "bayview-medical-center-expansion-19.txt",
+    "right": "redwood-transit-hub-20.docx",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-020",
+    "left": "redwood-transit-hub-20.docx",
+    "right": "harborview-student-housing-21.pdf",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-021",
+    "left": "harborview-student-housing-21.pdf",
+    "right": "bayview-medical-center-expansion-22.txt",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-022",
+    "left": "bayview-medical-center-expansion-22.txt",
+    "right": "redwood-transit-hub-23.docx",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-023",
+    "left": "redwood-transit-hub-23.docx",
+    "right": "harborview-student-housing-24.pdf",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-024",
+    "left": "harborview-student-housing-24.pdf",
+    "right": "bayview-medical-center-expansion-25.txt",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-025",
+    "left": "bayview-medical-center-expansion-25.txt",
+    "right": "redwood-transit-hub-26.docx",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-026",
+    "left": "redwood-transit-hub-26.docx",
+    "right": "harborview-student-housing-27.pdf",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-027",
+    "left": "harborview-student-housing-27.pdf",
+    "right": "bayview-medical-center-expansion-28.txt",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-028",
+    "left": "bayview-medical-center-expansion-28.txt",
+    "right": "redwood-transit-hub-29.docx",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-029",
+    "left": "redwood-transit-hub-29.docx",
+    "right": "harborview-student-housing-30.pdf",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-030",
+    "left": "harborview-student-housing-30.pdf",
+    "right": "bayview-medical-center-expansion-01.txt",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-031",
+    "left": "bayview-medical-center-expansion-01.txt",
+    "right": "redwood-transit-hub-02.docx",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-032",
+    "left": "redwood-transit-hub-02.docx",
+    "right": "harborview-student-housing-03.pdf",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-033",
+    "left": "harborview-student-housing-03.pdf",
+    "right": "bayview-medical-center-expansion-04.txt",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-034",
+    "left": "bayview-medical-center-expansion-04.txt",
+    "right": "redwood-transit-hub-05.docx",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-035",
+    "left": "redwood-transit-hub-05.docx",
+    "right": "harborview-student-housing-06.pdf",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-036",
+    "left": "harborview-student-housing-06.pdf",
+    "right": "bayview-medical-center-expansion-07.txt",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-037",
+    "left": "bayview-medical-center-expansion-07.txt",
+    "right": "redwood-transit-hub-08.docx",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-038",
+    "left": "redwood-transit-hub-08.docx",
+    "right": "harborview-student-housing-09.pdf",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-039",
+    "left": "harborview-student-housing-09.pdf",
+    "right": "bayview-medical-center-expansion-10.txt",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-040",
+    "left": "bayview-medical-center-expansion-10.txt",
+    "right": "redwood-transit-hub-11.docx",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-041",
+    "left": "redwood-transit-hub-11.docx",
+    "right": "harborview-student-housing-12.pdf",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-042",
+    "left": "harborview-student-housing-12.pdf",
+    "right": "bayview-medical-center-expansion-13.txt",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-043",
+    "left": "bayview-medical-center-expansion-13.txt",
+    "right": "redwood-transit-hub-14.docx",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-044",
+    "left": "redwood-transit-hub-14.docx",
+    "right": "harborview-student-housing-15.pdf",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-045",
+    "left": "harborview-student-housing-15.pdf",
+    "right": "bayview-medical-center-expansion-16.txt",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-046",
+    "left": "bayview-medical-center-expansion-16.txt",
+    "right": "redwood-transit-hub-17.docx",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-047",
+    "left": "redwood-transit-hub-17.docx",
+    "right": "harborview-student-housing-18.pdf",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-048",
+    "left": "harborview-student-housing-18.pdf",
+    "right": "bayview-medical-center-expansion-19.txt",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-049",
+    "left": "bayview-medical-center-expansion-19.txt",
+    "right": "redwood-transit-hub-20.docx",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-050",
+    "left": "redwood-transit-hub-20.docx",
+    "right": "harborview-student-housing-21.pdf",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-051",
+    "left": "harborview-student-housing-21.pdf",
+    "right": "bayview-medical-center-expansion-22.txt",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-052",
+    "left": "bayview-medical-center-expansion-22.txt",
+    "right": "redwood-transit-hub-23.docx",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-053",
+    "left": "redwood-transit-hub-23.docx",
+    "right": "harborview-student-housing-24.pdf",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-054",
+    "left": "harborview-student-housing-24.pdf",
+    "right": "bayview-medical-center-expansion-25.txt",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-055",
+    "left": "bayview-medical-center-expansion-25.txt",
+    "right": "redwood-transit-hub-26.docx",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-056",
+    "left": "redwood-transit-hub-26.docx",
+    "right": "harborview-student-housing-27.pdf",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-057",
+    "left": "harborview-student-housing-27.pdf",
+    "right": "bayview-medical-center-expansion-28.txt",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-058",
+    "left": "bayview-medical-center-expansion-28.txt",
+    "right": "redwood-transit-hub-29.docx",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-059",
+    "left": "redwood-transit-hub-29.docx",
+    "right": "harborview-student-housing-30.pdf",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-060",
+    "left": "harborview-student-housing-30.pdf",
+    "right": "bayview-medical-center-expansion-01.txt",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-061",
+    "left": "bayview-medical-center-expansion-01.txt",
+    "right": "redwood-transit-hub-02.docx",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-062",
+    "left": "redwood-transit-hub-02.docx",
+    "right": "harborview-student-housing-03.pdf",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-063",
+    "left": "harborview-student-housing-03.pdf",
+    "right": "bayview-medical-center-expansion-04.txt",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-064",
+    "left": "bayview-medical-center-expansion-04.txt",
+    "right": "redwood-transit-hub-05.docx",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-065",
+    "left": "redwood-transit-hub-05.docx",
+    "right": "harborview-student-housing-06.pdf",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-066",
+    "left": "harborview-student-housing-06.pdf",
+    "right": "bayview-medical-center-expansion-07.txt",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-067",
+    "left": "bayview-medical-center-expansion-07.txt",
+    "right": "redwood-transit-hub-08.docx",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-068",
+    "left": "redwood-transit-hub-08.docx",
+    "right": "harborview-student-housing-09.pdf",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-069",
+    "left": "harborview-student-housing-09.pdf",
+    "right": "bayview-medical-center-expansion-10.txt",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-070",
+    "left": "bayview-medical-center-expansion-10.txt",
+    "right": "redwood-transit-hub-11.docx",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-071",
+    "left": "redwood-transit-hub-11.docx",
+    "right": "harborview-student-housing-12.pdf",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-072",
+    "left": "harborview-student-housing-12.pdf",
+    "right": "bayview-medical-center-expansion-13.txt",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-073",
+    "left": "bayview-medical-center-expansion-13.txt",
+    "right": "redwood-transit-hub-14.docx",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-074",
+    "left": "redwood-transit-hub-14.docx",
+    "right": "harborview-student-housing-15.pdf",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-075",
+    "left": "harborview-student-housing-15.pdf",
+    "right": "bayview-medical-center-expansion-16.txt",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-076",
+    "left": "bayview-medical-center-expansion-16.txt",
+    "right": "redwood-transit-hub-17.docx",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-077",
+    "left": "redwood-transit-hub-17.docx",
+    "right": "harborview-student-housing-18.pdf",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-078",
+    "left": "harborview-student-housing-18.pdf",
+    "right": "bayview-medical-center-expansion-19.txt",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-079",
+    "left": "bayview-medical-center-expansion-19.txt",
+    "right": "redwood-transit-hub-20.docx",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-080",
+    "left": "redwood-transit-hub-20.docx",
+    "right": "harborview-student-housing-21.pdf",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-081",
+    "left": "harborview-student-housing-21.pdf",
+    "right": "bayview-medical-center-expansion-22.txt",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-082",
+    "left": "bayview-medical-center-expansion-22.txt",
+    "right": "redwood-transit-hub-23.docx",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-083",
+    "left": "redwood-transit-hub-23.docx",
+    "right": "harborview-student-housing-24.pdf",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-084",
+    "left": "harborview-student-housing-24.pdf",
+    "right": "bayview-medical-center-expansion-25.txt",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-085",
+    "left": "bayview-medical-center-expansion-25.txt",
+    "right": "redwood-transit-hub-26.docx",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-086",
+    "left": "redwood-transit-hub-26.docx",
+    "right": "harborview-student-housing-27.pdf",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-087",
+    "left": "harborview-student-housing-27.pdf",
+    "right": "bayview-medical-center-expansion-28.txt",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-088",
+    "left": "bayview-medical-center-expansion-28.txt",
+    "right": "redwood-transit-hub-29.docx",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-089",
+    "left": "redwood-transit-hub-29.docx",
+    "right": "harborview-student-housing-30.pdf",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-090",
+    "left": "harborview-student-housing-30.pdf",
+    "right": "bayview-medical-center-expansion-01.txt",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-091",
+    "left": "bayview-medical-center-expansion-01.txt",
+    "right": "redwood-transit-hub-02.docx",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-092",
+    "left": "redwood-transit-hub-02.docx",
+    "right": "harborview-student-housing-03.pdf",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-093",
+    "left": "harborview-student-housing-03.pdf",
+    "right": "bayview-medical-center-expansion-04.txt",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-094",
+    "left": "bayview-medical-center-expansion-04.txt",
+    "right": "redwood-transit-hub-05.docx",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-095",
+    "left": "redwood-transit-hub-05.docx",
+    "right": "harborview-student-housing-06.pdf",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-096",
+    "left": "harborview-student-housing-06.pdf",
+    "right": "bayview-medical-center-expansion-07.txt",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-097",
+    "left": "bayview-medical-center-expansion-07.txt",
+    "right": "redwood-transit-hub-08.docx",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-098",
+    "left": "redwood-transit-hub-08.docx",
+    "right": "harborview-student-housing-09.pdf",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-099",
+    "left": "harborview-student-housing-09.pdf",
+    "right": "bayview-medical-center-expansion-10.txt",
+    "same_scope": false,
+    "conflict": false
+  },
+  {
+    "id": "C-100",
+    "left": "bayview-medical-center-expansion-10.txt",
+    "right": "redwood-transit-hub-11.docx",
+    "same_scope": false,
+    "conflict": false
+  }
+]

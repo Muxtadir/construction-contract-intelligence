@@ -1,0 +1,302 @@
+[
+  {
+    "id": "RFI-001",
+    "project": "Bayview Medical Center Expansion",
+    "conflict": "Structural concrete for the parking structure columns shall have a minimum compressive strength of 4,000 psi at 28 days.",
+    "expected_fields": [
+      "subject",
+      "description",
+      "clarification_requested",
+      "specification_section",
+      "cited_numbers"
+    ]
+  },
+  {
+    "id": "RFI-002",
+    "project": "Redwood Transit Hub",
+    "conflict": "The structural drawing schedule identifies 5,000 psi concrete for parking structure columns at grid C5.",
+    "expected_fields": [
+      "subject",
+      "description",
+      "clarification_requested",
+      "specification_section",
+      "cited_numbers"
+    ]
+  },
+  {
+    "id": "RFI-003",
+    "project": "Harborview Student Housing",
+    "conflict": "Emergency generator feeders shall be copper conductors in raceway and tested before energization.",
+    "expected_fields": [
+      "subject",
+      "description",
+      "clarification_requested",
+      "specification_section",
+      "cited_numbers"
+    ]
+  },
+  {
+    "id": "RFI-004",
+    "project": "Bayview Medical Center Expansion",
+    "conflict": "Exterior curtainwall sealant shall be silicone, color selected by the architect.",
+    "expected_fields": [
+      "subject",
+      "description",
+      "clarification_requested",
+      "specification_section",
+      "cited_numbers"
+    ]
+  },
+  {
+    "id": "RFI-005",
+    "project": "Redwood Transit Hub",
+    "conflict": "Level 2 rough-in must be complete by September 18, 2026.",
+    "expected_fields": [
+      "subject",
+      "description",
+      "clarification_requested",
+      "specification_section",
+      "cited_numbers"
+    ]
+  },
+  {
+    "id": "RFI-006",
+    "project": "Harborview Student Housing",
+    "conflict": "Air handling units shall arrive at the site no later than August 4, 2026.",
+    "expected_fields": [
+      "subject",
+      "description",
+      "clarification_requested",
+      "specification_section",
+      "cited_numbers"
+    ]
+  },
+  {
+    "id": "RFI-007",
+    "project": "Bayview Medical Center Expansion",
+    "conflict": "Roofing work carries a twenty-year manufacturer warranty.",
+    "expected_fields": [
+      "subject",
+      "description",
+      "clarification_requested",
+      "specification_section",
+      "cited_numbers"
+    ]
+  },
+  {
+    "id": "RFI-008",
+    "project": "Redwood Transit Hub",
+    "conflict": "The electrical subcontractor is responsible for branch circuit installation and labeling.",
+    "expected_fields": [
+      "subject",
+      "description",
+      "clarification_requested",
+      "specification_section",
+      "cited_numbers"
+    ]
+  },
+  {
+    "id": "RFI-009",
+    "project": "Harborview Student Housing",
+    "conflict": "Provide 126 linear feet of stainless steel handrail at Stair 3.",
+    "expected_fields": [
+      "subject",
+      "description",
+      "clarification_requested",
+      "specification_section",
+      "cited_numbers"
+    ]
+  },
+  {
+    "id": "RFI-010",
+    "project": "Bayview Medical Center Expansion",
+    "conflict": "Change Order 02 revises the substantial completion date to November 30, 2026.",
+    "expected_fields": [
+      "subject",
+      "description",
+      "clarification_requested",
+      "specification_section",
+      "cited_numbers"
+    ]
+  },
+  {
+    "id": "RFI-011",
+    "project": "Redwood Transit Hub",
+    "conflict": "Structural concrete for the parking structure columns shall have a minimum compressive strength of 4,000 psi at 28 days.",
+    "expected_fields": [
+      "subject",
+      "description",
+      "clarification_requested",
+      "specification_section",
+      "cited_numbers"
+    ]
+  },
+  {
+    "id": "RFI-012",
+    "project": "Harborview Student Housing",
+    "conflict": "The structural drawing schedule identifies 5,000 psi concrete for parking structure columns at grid C5.",
+    "expected_fields": [
+      "subject",
+      "description",
+      "clarification_requested",
+      "specification_section",
+      "cited_numbers"
+    ]
+  },
+  {
+    "id": "RFI-013",
+    "project": "Bayview Medical Center Expansion",
+    "conflict": "Emergency generator feeders shall be copper conductors in raceway and tested before energization.",
+    "expected_fields": [
+      "subject",
+      "description",
+      "clarification_requested",
+      "specification_section",
+      "cited_numbers"
+    ]
+  },
+  {
+    "id": "RFI-014",
+    "project": "Redwood Transit Hub",
+    "conflict": "Exterior curtainwall sealant shall be silicone, color selected by the architect.",
+    "expected_fields": [
+      "subject",
+      "description",
+      "clarification_requested",
+      "specification_section",
+      "cited_numbers"
+    ]
+  },
+  {
+    "id": "RFI-015",
+    "project": "Harborview Student Housing",
+    "conflict": "Level 2 rough-in must be complete by September 18, 2026.",
+    "expected_fields": [
+      "subject",
+      "description",
+      "clarification_requested",
+      "specification_section",
+      "cited_numbers"
+    ]
+  },
+  {
+    "id": "RFI-016",
+    "project": "Bayview Medical Center Expansion",
+    "conflict": "Air handling units shall arrive at the site no later than August 4, 2026.",
+    "expected_fields": [
+      "subject",
+      "description",
+      "clarification_requested",
+      "specification_section",
+      "cited_numbers"
+    ]
+  },
+  {
+    "id": "RFI-017",
+    "project": "Redwood Transit Hub",
+    "conflict": "Roofing work carries a twenty-year manufacturer warranty.",
+    "expected_fields": [
+      "subject",
+      "description",
+      "clarification_requested",
+      "specification_section",
+      "cited_numbers"
+    ]
+  },
+  {
+    "id": "RFI-018",
+    "project": "Harborview Student Housing",
+    "conflict": "The electrical subcontractor is responsible for branch circuit installation and labeling.",
+    "expected_fields": [
+      "subject",
+      "description",
+      "clarification_requested",
+      "specification_section",
+      "cited_numbers"
+    ]
+  },
+  {
+    "id": "RFI-019",
+    "project": "Bayview Medical Center Expansion",
+    "conflict": "Provide 126 linear feet of stainless steel handrail at Stair 3.",
+    "expected_fields": [
+      "subject",
+      "description",
+      "clarification_requested",
+      "specification_section",
+      "cited_numbers"
+    ]
+  },
+  {
+    "id": "RFI-020",
+    "project": "Redwood Transit Hub",
+    "conflict": "Change Order 02 revises the substantial completion date to November 30, 2026.",
+    "expected_fields": [
+      "subject",
+      "description",
+      "clarification_requested",
+      "specification_section",
+      "cited_numbers"
+    ]
+  },
+  {
+    "id": "RFI-021",
+    "project": "Harborview Student Housing",
+    "conflict": "Structural concrete for the parking structure columns shall have a minimum compressive strength of 4,000 psi at 28 days.",
+    "expected_fields": [
+      "subject",
+      "description",
+      "clarification_requested",
+      "specification_section",
+      "cited_numbers"
+    ]
+  },
+  {
+    "id": "RFI-022",
+    "project": "Bayview Medical Center Expansion",
+    "conflict": "The structural drawing schedule identifies 5,000 psi concrete for parking structure columns at grid C5.",
+    "expected_fields": [
+      "subject",
+      "description",
+      "clarification_requested",
+      "specification_section",
+      "cited_numbers"
+    ]
+  },
+  {
+    "id": "RFI-023",
+    "project": "Redwood Transit Hub",
+    "conflict": "Emergency generator feeders shall be copper conductors in raceway and tested before energization.",
+    "expected_fields": [
+      "subject",
+      "description",
+      "clarification_requested",
+      "specification_section",
+      "cited_numbers"
+    ]
+  },
+  {
+    "id": "RFI-024",
+    "project": "Harborview Student Housing",
+    "conflict": "Exterior curtainwall sealant shall be silicone, color selected by the architect.",
+    "expected_fields": [
+      "subject",
+      "description",
+      "clarification_requested",
+      "specification_section",
+      "cited_numbers"
+    ]
+  },
+  {
+    "id": "RFI-025",
+    "project": "Bayview Medical Center Expansion",
+    "conflict": "Level 2 rough-in must be complete by September 18, 2026.",
+    "expected_fields": [
+      "subject",
+      "description",
+      "clarification_requested",
+      "specification_section",
+      "cited_numbers"
+    ]
+  }
+]

@@ -1,0 +1,9 @@
+Metric,Baseline,Final result,Improvement,Sample size,Measurement method,Evidence,Data status,Limitations
+Recall@5,0.92,1.00,+0.08,25 held-out questions,Keyword vs hybrid-rerank retrieval,evaluation/results/retrieval_benchmark.json,Synthetic/local,Small original corpus
+MRR,0.8067,1.00,+0.1933,25 held-out questions,Rank of expected document,evaluation/results/retrieval_benchmark.json,Synthetic/local,One expected document per question
+Retrieval P50 ms,4.83,268.49,+263.66 ms,25 held-out questions,Wall-clock local benchmark,evaluation/results/retrieval_benchmark.json,Synthetic/local,Embedding adds latency
+Retrieval P95 ms,8.87,845.52,+836.65 ms,25 held-out questions,Wall-clock local benchmark,evaluation/results/retrieval_benchmark.json,Synthetic/local,Hardware-specific
+Conflict precision,NOT MEASURED,0.25,NOT COMPARABLE,100 comparison cases,Deterministic comparator confusion matrix,evaluation/results/conflict_benchmark.json,Synthetic/local,False positives require rule/model improvement
+Conflict recall,NOT MEASURED,1.00,NOT COMPARABLE,100 comparison cases,Deterministic comparator confusion matrix,evaluation/results/conflict_benchmark.json,Synthetic/local,Independent labels are synthetic
+Conflict F1,NOT MEASURED,0.40,NOT COMPARABLE,100 comparison cases,Deterministic comparator confusion matrix,evaluation/results/conflict_benchmark.json,Synthetic/local,Not human validated
+LLM answer latency,NOT MEASURED,35810 ms,NOT COMPARABLE,1 smoke case,Local Ollama wall-clock,evaluation/results/llm_answer_smoke.json,Local inference,Single case and slow Llama 2

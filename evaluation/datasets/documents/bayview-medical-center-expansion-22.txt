@@ -1,0 +1,8 @@
+Bayview Medical Center Expansion
+Document 22: Concrete-Alt Requirement
+Revision: Rev 0
+Section 03 30 00 / 26 05 00
+
+The structural drawing schedule identifies 5,000 psi concrete for parking structure columns at grid C5.
+
+This original synthetic document is supplied for evaluation of SiteClause AI. It contains no customer data.

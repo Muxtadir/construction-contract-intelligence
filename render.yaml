@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: siteclause-ai
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: SITECLAUSE_DEMO_MODE
+        value: "true"
+      - key: PUBLIC_ORIGIN
+        value: "https://siteclause-ai.onrender.com"
+      - key: SITECLAUSE_PROVIDER
+        value: "auto"
+      - key: SITECLAUSE_LLM_MODEL
+        value: "llama-3.1-8b-instant"
+      - key: SITECLAUSE_EMBED_MODEL
+        value: "text-embedding-3-small"
+      - key: GROQ_API_KEY
+        sync: false
+      - key: EMBEDDING_API_KEY
+        sync: false
+      - key: EMBEDDING_API_URL
+        sync: false

@@ -1,0 +1,8 @@
+Bayview Medical Center Expansion
+Document 13: Electrical Requirement
+Revision: Rev 0
+Section 03 30 00 / 26 05 00
+
+Emergency generator feeders shall be copper conductors in raceway and tested before energization.
+
+This original synthetic document is supplied for evaluation of SiteClause AI. It contains no customer data.

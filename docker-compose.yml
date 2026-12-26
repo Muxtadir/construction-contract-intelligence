@@ -1,0 +1,10 @@
+services:
+  api:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      OLLAMA_URL: http://host.docker.internal:11434
+      SITECLAUSE_DATA_DIR: /app/backend/data
+    volumes: ["siteclause-data:/app/backend/data"]
+volumes:
+  siteclause-data:
