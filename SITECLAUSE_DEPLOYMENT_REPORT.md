@@ -10,6 +10,7 @@
 - Health endpoint: `https://siteclause-ai.onrender.com/health`
 - Deployed commit: `4026bf6`
 - Deployment result: Live; Render build/deploy completed in 18.4 seconds
+- The later GitHub commit `5efa5fb` only publishes handoff documentation; it does not change the deployed application.
 
 ## Public verification
 

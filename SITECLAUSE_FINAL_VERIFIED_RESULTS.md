@@ -3,7 +3,8 @@
 ## Identity and publication
 
 - Repository: https://github.com/Muxtadir/construction-contract-intelligence
-- Latest verified commit: `4026bf6`
+- Live application commit: `4026bf6`
+- Latest documentation commit: `5efa5fb`
 - GitHub attribution: `Muxtadir`, `muqtadir493@gmail.com`
 - GitHub verification: `verified=true`, reason `valid`
 - Countermove was not modified.
