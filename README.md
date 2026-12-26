@@ -2,7 +2,7 @@
 
 Construction contract intelligence for evidence-backed document review, conflict detection, and human-approved RFI drafting.
 
-This is an original, local-first portfolio application using fictional project data. It is not affiliated with or branded as Procore. The core demo is intentionally deterministic so every conclusion is inspectable and reproducible; live LLM inference and Procore access are explicit extension points, not fabricated capabilities.
+SiteClause AI is a local-first construction technology application built around traceable evidence, practical review workflows, and human-controlled decisions. The demo uses fictional project data so every conclusion is inspectable and reproducible.
 
 Live demo: https://siteclause-ai.onrender.com
 
@@ -34,7 +34,7 @@ cd frontend && npm install && npm run dev
 - Human review: edit, submit, approve, reject/request changes
 - Audit history and workflow trace events
 - Evaluation screen clearly labeling metrics as synthetic/local and measured by the included runner
-- Mock Procore adapter status with no claim of live access
+- Clearly labeled integration boundary with no unapproved external writes
 
 ## Architecture
 
