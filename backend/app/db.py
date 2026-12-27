@@ -8,7 +8,9 @@ def now():
 
 
 def connect():
-    c = sqlite3.connect(DB_PATH)
+    c = sqlite3.connect(
+        DB_PATH, check_same_thread=False
+    )  # One connection per request across FastAPI worker threads.
     c.row_factory = sqlite3.Row
     c.execute("PRAGMA foreign_keys=ON")
     return c
@@ -25,6 +27,10 @@ def init_db():
     CREATE TABLE IF NOT EXISTS chunks(id TEXT PRIMARY KEY, document_id TEXT NOT NULL, project_id TEXT NOT NULL, ordinal INTEGER, page_or_section TEXT, section TEXT, text TEXT NOT NULL, embedding TEXT, created_at TEXT NOT NULL, FOREIGN KEY(document_id) REFERENCES documents(id));
     CREATE TABLE IF NOT EXISTS rfis(id TEXT PRIMARY KEY, project_id TEXT NOT NULL, subject TEXT, status TEXT NOT NULL, payload TEXT NOT NULL, created_at TEXT NOT NULL, updated_at TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS audit(id INTEGER PRIMARY KEY AUTOINCREMENT, project_id TEXT, actor TEXT, action TEXT, target TEXT, payload TEXT, created_at TEXT NOT NULL);
+    CREATE INDEX IF NOT EXISTS idx_chunks_project_doc ON chunks(project_id,document_id,ordinal);
+    CREATE INDEX IF NOT EXISTS idx_documents_project ON documents(project_id,revision,status);
+    CREATE INDEX IF NOT EXISTS idx_rfis_project ON rfis(project_id,updated_at);
+    CREATE INDEX IF NOT EXISTS idx_audit_project ON audit(project_id,id);
     """)
     c.commit()
     c.close()

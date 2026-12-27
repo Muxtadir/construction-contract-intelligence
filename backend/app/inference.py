@@ -1,5 +1,8 @@
 import json, time
 import httpx
+import random
+from collections import Counter
+
 from .config import (
     OLLAMA_URL,
     LLM_MODEL,
@@ -12,6 +15,22 @@ from .config import (
 )
 
 
+network = Counter()
+
+
+def send(client, url, payload, headers=None):
+    for attempt in range(3):
+        try:
+            response = client.post(url, json=payload, headers=headers)
+            if response.status_code not in (429, 500, 502, 503, 504) or attempt == 2:
+                return response
+        except httpx.TransportError:
+            if attempt == 2:
+                raise InferenceError("Connection failed") from None
+        network["retries"] += 1
+        time.sleep(0.2 * 2**attempt + random.uniform(0, 0.15))
+
+
 class InferenceError(RuntimeError):
     pass
 
@@ -19,9 +38,9 @@ class InferenceError(RuntimeError):
 def _post(path, payload, timeout=90):
     try:
         with httpx.Client(timeout=timeout) as client:
-            return client.post(f"{OLLAMA_URL}{path}", json=payload)
+            return send(client, f"{OLLAMA_URL}{path}", payload)
     except Exception as e:
-        raise InferenceError(f"Ollama unavailable: {e}") from e
+        raise InferenceError("Ollama unavailable") from e
 
 
 def _openai_post(url, payload, timeout=120):
@@ -31,9 +50,9 @@ def _openai_post(url, payload, timeout=120):
     }
     try:
         with httpx.Client(timeout=timeout) as client:
-            return client.post(url, headers=headers, json=payload)
+            return send(client, url, payload, headers)
     except Exception as e:
-        raise InferenceError(f"Hosted inference unavailable: {e}") from e
+        raise InferenceError("Hosted inference unavailable") from e
 
 
 def embed(texts):
@@ -45,7 +64,7 @@ def embed(texts):
             timeout=120,
         )
         if response.status_code != 200:
-            raise InferenceError(response.text)
+            raise InferenceError(f"Provider status {response.status_code}")
         vectors = [x["embedding"] for x in response.json()["data"]]
         return vectors, {
             "provider": "openai-compatible",
@@ -55,7 +74,7 @@ def embed(texts):
         }
     response = _post("/api/embed", {"model": EMBED_MODEL, "input": texts}, timeout=120)
     if response.status_code != 200:
-        raise InferenceError(response.text)
+        raise InferenceError(f"Provider status {response.status_code}")
     data = response.json()
     vectors = data.get("embeddings") or [data.get("embedding")]
     return vectors, {
@@ -76,6 +95,8 @@ def generate(prompt, schema=None):
     }
     if schema:
         payload["format"] = schema if isinstance(schema, dict) else "json"
+    if INFERENCE_PROVIDER == "groq" and not GROQ_API_KEY:
+        raise InferenceError("Provider not configured")
     if GROQ_API_KEY and INFERENCE_PROVIDER in ("auto", "groq"):
         messages = [
             {
@@ -96,7 +117,7 @@ def generate(prompt, schema=None):
             timeout=90,
         )
         if response.status_code != 200:
-            raise InferenceError(response.text)
+            raise InferenceError(f"Provider status {response.status_code}")
         text = response.json()["choices"][0]["message"]["content"].strip()
         parsed = None
         if schema:
@@ -114,7 +135,7 @@ def generate(prompt, schema=None):
         }
     response = _post("/api/generate", payload, timeout=45)
     if response.status_code != 200:
-        raise InferenceError(response.text)
+        raise InferenceError(f"Provider status {response.status_code}")
     text = response.json().get("response", "").strip()
     parsed = None
     if schema:

@@ -191,8 +191,11 @@ function App() {
       </article>
     );
   }
-  async function draft(e: Item[] = []) {
-    const x = await call(base + "/rfis", { sources: e.map((v) => v.chunk_id) });
+  async function draft(e: Item[] = [], assisted = false) {
+    const x = await call(base + "/rfis", {
+      assisted,
+      sources: e.map((v) => v.chunk_id),
+    });
     await load(pid);
     F(x);
     go(5);
@@ -212,7 +215,14 @@ function App() {
           onClick={() => run(() => draft(x.evidence))}
         >
           Draft RFI
+        </button>{" "}
+        <button onClick={() => run(() => draft(x.evidence, true))}>
+          Draft with model
         </button>
+        <p>
+          Draft RFI uses a template. The model selects a clarification question
+          from checked options. You decide what to submit.
+        </p>
       </section>
     );
   }
@@ -616,6 +626,39 @@ function App() {
                     {rfi.id} · {rfi.status} · Version {rfi.version}
                   </small>
                   <h2>{data.project.name}</h2>
+                  {rfi.generation && (
+                    <article>
+                      <strong>
+                        {
+                          {
+                            live: "Live model selection",
+                            cached: "Cached model selection",
+                            template: "Template draft",
+                            fallback: "Template fallback",
+                            abstained: "Model abstained · template draft",
+                          }[String(rfi.generation.mode)]
+                        }
+                      </strong>
+                      <p>
+                        {rfi.generation.model} {rfi.generation.reason}{" "}
+                        {rfi.generation.output_tokens
+                          ? " · " +
+                            rfi.generation.output_tokens +
+                            " output tokens · " +
+                            rfi.generation.total_ms +
+                            " ms"
+                          : ""}
+                      </p>
+                      {rfi.finding && (
+                        <p>
+                          Original question · {rfi.finding.clarification} Check{" "}
+                          {rfi.finding.missing_information.join(", ")}.
+                          Comparison is deterministic. Review any edits against
+                          both sources.
+                        </p>
+                      )}
+                    </article>
+                  )}
                   {Object.entries({
                     subject: "Subject",
                     reviewer: "Responsible reviewer",
@@ -741,7 +784,7 @@ function App() {
               <h2>Processing</h2>
               <p>
                 {data.temporary
-                  ? "Keyword retrieval and deterministic comparison. Temporary storage. Hosted inference disabled."
+                  ? "Keyword retrieval and deterministic comparison. Temporary storage. Optional SmolLM2 question selection in Compare."
                   : "Local SQLite. Search results identify active retrieval and model fallback."}
               </p>
               <h2>External systems</h2>

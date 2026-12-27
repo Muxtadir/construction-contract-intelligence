@@ -17,3 +17,6 @@ jobs:
         working-directory: frontend
       - run: npm test
         working-directory: frontend
+      - name: Exercise CPU inference during image build
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: docker build --tag siteclause-ci .

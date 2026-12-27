@@ -10,7 +10,7 @@ A construction reviewer finds two concrete strengths. Do they describe the same 
 
 Project managers, engineers, estimators and contractors can open an isolated fictional Bayview project, compare requirements, draft a clarification and review its history. Select **Compare → Draft RFI → Submit for review**. Approval records an internal decision. Nothing is sent externally.
 
-The public explorer searches publisher metadata and links to original PDFs. To search full text, import authorized files locally. The hosted preview disables uploads and model calls. Its SQLite data can disappear on restart. Use fictional data only.
+The public explorer searches publisher metadata and links to original PDFs. To search full text, import authorized files locally. The hosted preview disables uploads and external model APIs. In Compare, **Draft with model** uses an embedded SmolLM2 model to select a clarification question. **Draft RFI** uses a template. [Inference, evaluation and rollback](docs/INFERENCE.md). Its SQLite data can disappear on restart. Use fictional data only.
 
 ## How it works
 

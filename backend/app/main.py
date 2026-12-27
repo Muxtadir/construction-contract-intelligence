@@ -25,11 +25,15 @@ from .comparison import compare_requirements
 from .workflow import answer, draft_rfi
 from .data import PROJECT, EVIDENCE
 import fitz
+from anyio import from_thread
+from . import drafting
 
 app = FastAPI(title="SiteClause AI", version="2.0")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
+    allow_origins=[PUBLIC_ORIGIN]
+    if PUBLIC_ORIGIN
+    else [
         "http://localhost:5174",
         "http://localhost:5173",
         PUBLIC_ORIGIN or "http://localhost:8001",
@@ -47,9 +51,21 @@ async def limits(request: Request, call_next):
     if request.method not in ["GET", "HEAD"]:
         if int(request.headers.get("content-length") or 0) > MAX_UPLOAD_BYTES + 65536:
             return JSONResponse({"detail": "File too large"}, 413)
-        key = (request.client.host, request.url.path.split("/")[-1])
-        q = requests[key]
+        route = request.url.path.split("/")[-1]
+        key = (
+            request.client.host,
+            route
+            if route in {"login", "register", "upload", "ask", "demo", "rfis"}
+            else "other",
+        )
         t = time.monotonic()
+        if len(requests) >= 2048:
+            for old in list(requests):
+                if not requests[old] or requests[old][-1] < t - 60:
+                    del requests[old]
+            if len(requests) >= 2048 and key not in requests:
+                return JSONResponse({"detail": "Busy"}, 429)
+        q = requests[key]
         while q and q[0] < t - 60:
             q.popleft()
         if len(q) >= (
@@ -202,6 +218,7 @@ def health(c=Depends(db)):
         "status": "ok",
         "commit": os.getenv("RENDER_GIT_COMMIT", "local"),
         "temporary": cloud,
+        "draft_model_configured": drafting.ready(),
     }
 
 
@@ -426,6 +443,16 @@ def ask(
     return result
 
 
+@app.get("/api/inference/metrics")
+def metrics(authorization: str = Header("")):
+    key = os.getenv("SITECLAUSE_METRICS_TOKEN", "")
+    if not key or not secrets.compare_digest(
+        authorization.encode(), ("Bearer " + key).encode()
+    ):
+        raise HTTPException(404, "Unavailable")
+    return drafting.engine.metrics()
+
+
 class Draft(BaseModel):
     sources: list[str] = Field(default_factory=list, max_length=2)
     subject: str = Field(default="", max_length=200)
@@ -434,6 +461,10 @@ class Draft(BaseModel):
     reviewer: str = Field(default="Project Manager", max_length=120)
     cost: str = Field(default="Requires assessment", max_length=300)
     schedule: str = Field(default="Requires assessment", max_length=300)
+
+
+class CreateDraft(Draft):
+    assisted: bool = False
 
 
 class Change(Draft):
@@ -462,18 +493,37 @@ def save(c, request, p, user, r, status, number):
 
 @app.post(base + "/rfis")
 def create_rfi(
-    body: Draft,
+    body: CreateDraft,
     request: Request,
     c=Depends(db),
     p=Depends(access),
     user=Depends(member),
 ):
     require_editor(p)
-    r = dict(body.model_dump(), date=now(), history=[], evidence=[])
+    r = dict(body.model_dump(exclude={"assisted"}), date=now(), history=[], evidence=[])
+    if body.assisted and not body.sources:
+        raise HTTPException(422, "Select two sources")
     if body.sources:
+        start = time.monotonic()
         result = pair(c, p, body.sources)
         r.update(draft_rfi(result["evidence"]))
         r["description"] = result["classification"] + ". " + r["description"]
+        r["generation"] = {"mode": "template"}
+        if body.assisted:
+            try:
+                finding, trace = drafting.engine.draft(
+                    result,
+                    (user["id"], p["id"]),
+                    start,
+                    lambda: from_thread.run(request.is_disconnected),
+                )
+            except InterruptedError:
+                raise HTTPException(499, "Request cancelled")
+            r["generation"] = trace
+            if finding:
+                r["finding"] = finding.model_dump()
+                r["question"] = finding.clarification
+                r["subject"] = "Clarify " + finding.citations[0].scope + " requirements"
     return save(c, request, p, user, r, "Draft", "RFI-" + uid()[:12].upper())
 
 
@@ -514,6 +564,11 @@ def change(
             )
     else:
         raise HTTPException(409, "Invalid transition")
+    if r.get("finding") and body.status in ("Review", "Approved"):
+        try:
+            drafting.verify(pair(c, p, r["sources"]), r["finding"])
+        except (ValueError, HTTPException):
+            raise HTTPException(409, "Evidence changed. Create a new draft.")
     return save(c, request, p, user, r, body.status, number)
 
 

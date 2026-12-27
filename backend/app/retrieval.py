@@ -75,8 +75,15 @@ def rank(rows, query, limit=5, mode="keyword"):
         if score:
             scores[i] = score
     items = []
-    for i in sorted(scores, key=scores.get, reverse=True)[:limit]:
+    seen = set()
+    for i in sorted(scores, key=scores.get, reverse=True):
+        if len(items) >= limit:
+            break
         r = rows[i]
+        key = (r["document_id"], r["revision"], " ".join(r["text"].split()))
+        if key in seen:
+            continue
+        seen.add(key)
         items.append(
             dict(
                 chunk_id=r["id"],

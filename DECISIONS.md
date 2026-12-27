@@ -17,3 +17,7 @@ The original Bayview prototype used in-memory records to demonstrate source revi
 
 Move indexing into bounded workers, isolate file processing, enforce independent reviewer roles, migrate to durable managed storage and validate results with qualified reviewers before handling sensitive records.
 
+## Evidence-linked drafting
+
+Run a checksum-pinned SmolLM2 worker inside the single CPU container. No runtime provider account is needed. Keep extraction, units, comparison and citations in Python. Limit decoding to four relevant questions per eligible pair. Preserve the original selection alongside human edits. A worker timeout or malformed response yields an explicit template fallback. Do not silently retry expensive CPU jobs. Cache only the validated question within the same user, project and evidence for five minutes. Keep SQLite temporary and add indexes without changing existing records. See [the operating guide](docs/INFERENCE.md).
+

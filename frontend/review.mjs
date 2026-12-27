@@ -36,15 +36,13 @@ try {
       ["Plans", 4800],
       ["Notes", 5100],
     ]) {
-      await p
-        .locator("input[type=file]")
-        .setInputFiles({
-          name: name + ".txt",
-          mimeType: "text/plain",
-          buffer: Buffer.from(
-            "Bridge columns concrete strength " + psi + " psi at 28 days.",
-          ),
-        });
+      await p.locator("input[type=file]").setInputFiles({
+        name: name + ".txt",
+        mimeType: "text/plain",
+        buffer: Buffer.from(
+          "Bridge columns concrete strength " + psi + " psi at 28 days.",
+        ),
+      });
       await snap("03-upload");
       await click("Upload and index");
       await p.getByRole("heading", { name: name + ".txt" }).waitFor();
@@ -65,7 +63,29 @@ try {
   await click("Close");
   await click("Compare");
   await snap("06-comparison");
-  await click("Draft RFI");
+  if (process.env.MODEL_TEST) {
+    const response = p.waitForResponse(
+      (r) => r.url().endsWith("/rfis") && r.request().method() === "POST",
+      { timeout: 55000 },
+    );
+    await click("Draft with model");
+    const draft = await (await response).json();
+    console.log(JSON.stringify(draft.generation));
+    assert.equal(draft.generation.mode, process.env.MODEL_TEST);
+    if (draft.generation.mode === "live") {
+      assert(draft.generation.output_tokens > 0);
+      assert.equal(draft.finding.citations.length, 2);
+      draft.finding.citations.forEach((c, i) => {
+        for (const k of ["document_id", "revision", "page_or_section"])
+          assert.equal(c[k], draft.evidence[i][k]);
+        assert.equal(c.quote, draft.evidence[i].excerpt);
+      });
+      assert.equal(draft.question, draft.finding.clarification);
+      await p.getByText("Live model selection").waitFor();
+      console.log(draft.question);
+      await snap("model");
+    }
+  } else await click("Draft RFI");
   await p.getByLabel("Subject").fill("Confirm concrete strength for columns");
   await click("Save draft");
   await ready();
